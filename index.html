@@ -1,507 +1,1161 @@
 <!doctype html>
-<html lang="en">
+<html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Umberto Portfolio</title>
-<meta name="description" content="Umberto. Art, web, apps and marketing. I imagine and create.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Umberto Coppola — Designer, Developer & Local AI Builder</title>
+<meta name="description" content="Umberto Coppola — Graphic Design, Web, Apps, Plugins, Interactive Worlds and Local AI Cinema & 3D.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    color-scheme: light;
-    --bg: #ffffff;
-    --fg: #111111;
-    --muted: #6c6c69;
-    --line: #e4e4e1;
-    --card: #f5f5f3;
-    --display: "Archivo Black", Impact, "Arial Black", system-ui, sans-serif;
-    --gutter-l: max(16px, env(safe-area-inset-left, 0px));
-    --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+    --bg: #f6f5f0;
+    --surface: #ffffff;
+    --ink: #0d0d0f;
+    --muted: #666560;
+    --line: #dfddd4;
+    --accent: #0d0d0f;
+    --pad: clamp(18px, 3.5vw, 48px);
+    --display: "Syne", system-ui, sans-serif;
+    --sans: "Inter", system-ui, -apple-system, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
   }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
   body {
-    margin: 0; background: var(--bg); color: var(--fg);
-    font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
-  body.lock { overflow: hidden; }
-  a { color: inherit; }
-  button { font: inherit; color: inherit; cursor: pointer; }
-  :focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 
-  /* ---------- NAV ---------- */
-  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: flex; gap: 2px; justify-content: center; align-items: center; flex-wrap: wrap;
-        padding: 10px var(--gutter-r) 10px var(--gutter-l); background: linear-gradient(var(--bg) 55%, rgba(255,255,255,0)); }
-  nav button { background: none; border: 0; font-size: 13px; color: var(--muted); padding: 4px 12px; border-radius: 999px; transition: color .2s, background .2s; }
-  nav button:hover { color: var(--fg); background: var(--card); }
-  .lang { display: inline-flex; margin-left: 10px; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
-  .lang button { border-radius: 0; padding: 3px 10px; font-size: 12px; letter-spacing: .06em; }
-  .lang button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
-
-  /* ---------- HERO ---------- */
-  .hero { position: relative; height: min(96svh, 980px); min-height: 560px; overflow: hidden; }
-  #face { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: crosshair; }
-  .hero-text { position: absolute; left: 0; right: 0; bottom: 0; max-width: 1100px; margin: 0 auto; pointer-events: none;
-               padding: 0 var(--gutter-r) 26px var(--gutter-l); display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
-  h1 { margin: 0; font: 400 clamp(48px, 9vw, 112px)/0.9 var(--display); letter-spacing: -0.02em; }
-  .tagline { margin: 10px 0 0; font: 400 clamp(20px, 3.6vw, 34px)/1.1 var(--display); }
-  .rainbow {
-    background: linear-gradient(90deg, #ff3b3b, #ff9f1c, #ffd60a, #2ecc71, #18c7d9, #3b82f6, #9b5cff, #ff3bd4, #ff3b3b);
-    background-size: 300% 100%; -webkit-background-clip: text; background-clip: text;
-    color: transparent; -webkit-text-fill-color: transparent; animation: rb 7s linear infinite;
+  /* ---------- TOP BAR ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 14px var(--pad);
+    background: rgba(246, 245, 240, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
   }
-  @keyframes rb { to { background-position: 300% 0; } }
-  @media (prefers-reduced-motion: reduce) { .rainbow { animation: none; } html { scroll-behavior: auto; } }
-  .hint { color: var(--muted); font-size: 13px; text-align: right; }
-  #gyro { pointer-events: auto; display: none; margin-top: 8px; font-size: 14px; font-weight: 600; background: var(--fg); color: var(--bg); border: 0; border-radius: 999px; padding: 9px 18px; }
+  .brand {
+    font-family: var(--sans); font-weight: 900; font-size: clamp(32px, 3.8vw, 52px); letter-spacing: -0.035em;
+    line-height: 0.96; display: flex; align-items: center; gap: 12px; white-space: nowrap;
+  }
+  .brand .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--ink); flex-shrink: 0; }
+  .nav-links { display: flex; align-items: center; gap: 24px; font-size: 13px; font-weight: 500; }
+  .nav-links a { color: var(--muted); transition: color .2s; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .lang-switch {
+    display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden;
+    font-family: var(--mono); font-size: 11px; background: var(--surface);
+  }
+  .lang-switch button { padding: 4px 8px; color: var(--muted); transition: all .15s; }
+  .lang-switch button:hover { color: var(--ink); }
+  .lang-switch button.on { background: var(--ink); color: var(--bg); }
+  .cta-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 16px; border-radius: 999px;
+    background: var(--ink); color: var(--bg);
+    font-size: 12.5px; font-weight: 500; transition: transform .18s, opacity .18s;
+    white-space: nowrap;
+  }
+  .cta-btn:hover { transform: translateY(-1px); opacity: 0.9; }
+  .cta-btn.light { background: var(--bg); color: var(--ink); padding: 14px 24px; font-size: 14.5px; font-weight: 600; }
 
-  /* ---------- SEZIONI ---------- */
-  main { max-width: 1100px; margin: 0 auto; padding: 0 var(--gutter-r) 0 var(--gutter-l); }
-  section { padding-top: 72px; margin-top: 56px; border-top: 1px solid var(--line); }
-  h2 { margin: 0 0 28px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  /* ---------- CONTACT MODAL ---------- */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 120;
+    background: rgba(10,10,12,0.72); backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    width: 100%; max-width: 520px; max-height: 92svh; overflow-y: auto;
+    background: var(--bg); color: var(--ink);
+    border: 1px solid var(--line); border-radius: 18px;
+    padding: clamp(22px, 4vw, 32px);
+    box-shadow: 0 28px 80px rgba(0,0,0,0.35);
+    position: relative;
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
+  .modal-head h3 { font-family: var(--display); font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+  .modal-head p { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
+  .modal-x {
+    width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line);
+    background: var(--surface); font-size: 18px; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .modal-x:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .f-group { margin-bottom: 14px; }
+  .f-label {
+    display: block; font-family: var(--mono); font-size: 11px; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 7px;
+  }
+  .topic-grid { display: flex; flex-wrap: wrap; gap: 7px; }
+  .topic-chip {
+    padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--surface); font-size: 12.5px; font-weight: 500; color: var(--ink);
+    transition: all .15s;
+  }
+  .topic-chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .f-input, .f-textarea {
+    width: 100%; font: inherit; font-size: 14px; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    padding: 11px 13px; outline: none; transition: border-color .15s;
+  }
+  .f-input:focus, .f-textarea:focus { border-color: var(--ink); }
+  .f-textarea { min-height: 96px; resize: vertical; }
+  .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .f-submit {
+    width: 100%; padding: 13px 18px; border-radius: 12px;
+    background: var(--ink); color: var(--bg); font-weight: 600; font-size: 14.5px;
+    transition: opacity .15s; margin-top: 6px;
+  }
+  .f-submit:hover { opacity: 0.88; }
+  .f-submit:disabled { opacity: 0.5; cursor: wait; }
+  .f-status { margin-top: 10px; font-size: 13px; color: var(--muted); text-align: center; min-height: 18px; }
+  .f-status.ok { color: #147a42; font-weight: 500; }
+  @media (max-width: 560px) {
+    .topbar { flex-wrap: wrap; row-gap: 10px; }
+    .brand { font-size: clamp(26px, 7.6vw, 34px); }
+    .f-row { grid-template-columns: 1fr; }
+    .topbar .cta-btn { display: none; }
+    .lang-switch button { padding: 4px 6px; font-size: 10px; }
+  }
 
-  .cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
-  .sec-card { position: relative; display: block; width: 100%; text-align: left; padding: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--card); transition: border-color .2s, transform .2s; }
-  .sec-card:hover { border-color: var(--fg); transform: translateY(-3px); }
-  .sec-card .art { aspect-ratio: 4 / 3; }
-  .sec-card .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 16px 18px 18px; background: var(--bg); border-top: 1px solid var(--line); }
-  .sec-card h3 { margin: 0; font: 400 22px/1.15 var(--display); }
-  .sec-card .count { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  /* ---------- HERO (DRIBBBLE EDITORIAL SPLIT + BIG NAME AT BOTTOM) ---------- */
+  .hero {
+    display: flex; flex-direction: column;
+    min-height: calc(100svh - 56px);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+    flex: 1;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: clamp(24px, 4vw, 52px) var(--pad);
+    border-right: 1px solid var(--line);
+    gap: 28px;
+  }
+  .eyebrow {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    font-family: var(--mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; background: var(--surface);
+    color: var(--ink); font-size: 11px;
+  }
+  .pill i { width: 6px; height: 6px; border-radius: 50%; background: #18a957; display: inline-block; }
+  .hero-headline {
+    font-family: var(--sans); font-weight: 700;
+    font-size: clamp(22px, 2.4vw, 34px);
+    line-height: 1.1; letter-spacing: -0.03em;
+    margin-top: 20px; color: var(--ink);
+  }
+  .bio {
+    max-width: 540px; margin-top: 18px;
+    font-size: clamp(15px, 1.25vw, 17.5px); color: #2b2b2e; line-height: 1.65;
+  }
+  .bio strong { font-weight: 600; color: var(--ink); }
+  .hero-meta {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+    padding-top: 20px; border-top: 1px solid var(--line);
+  }
+  .hero-meta div span {
+    display: block; font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; margin-bottom: 4px;
+  }
+  .hero-meta div b { font-size: 13.5px; font-weight: 600; }
 
-  /* immagini segnaposto: retino di punti, come il ritratto */
-  .art { position: relative; overflow: hidden; background: var(--card); }
-  .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .art.ph::before { content: ""; position: absolute; inset: 0;
-    background-image: radial-gradient(circle, var(--fg) var(--d, 1.6px), transparent calc(var(--d, 1.6px) + .6px)); background-size: var(--g, 14px) var(--g, 14px);
-    -webkit-mask-image: linear-gradient(var(--a, 135deg), #000, transparent 88%); mask-image: linear-gradient(var(--a, 135deg), #000, transparent 88%); opacity: .85; }
+  .hero-right {
+    position: relative; overflow: hidden;
+    background: #f2f0e9;
+    min-height: 440px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #profileCanvas {
+    width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: pan-y;
+  }
+  .canvas-caption {
+    position: absolute; left: 20px; right: 20px; bottom: 14px;
+    display: flex; justify-content: space-between; align-items: center; pointer-events: none;
+    font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .hero-title-bar {
+    padding: clamp(18px, 2.6vw, 32px) var(--pad);
+    display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    background: var(--bg);
+  }
+  .hero-title-bar h1 {
+    font-family: var(--sans); font-weight: 700;
+    font-size: clamp(28px, 4.4vw, 64px);
+    line-height: 1.04; letter-spacing: -0.035em;
+    max-width: 100%;
+  }
+  .hero-title-bar .role-tag {
+    font-family: var(--mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em;
+  }
 
-  .about { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 680px; }
-  .about p { margin: 0; font-size: 18px; }
-  .about .where { color: var(--muted); font-size: 14px; letter-spacing: .04em; }
-  .contact-note { font-size: 18px; margin: 0; }
-  footer { max-width: 1100px; margin: 0 auto; padding: 72px var(--gutter-r) 40px var(--gutter-l); color: var(--muted); font-size: 13px; }
+  /* ---------- SECTION HEADERS ---------- */
+  .sec-head {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;
+    padding: clamp(36px, 5vw, 64px) var(--pad) 24px;
+  }
+  .sec-head h2 {
+    font-family: var(--display); font-weight: 800; font-size: clamp(28px, 4vw, 52px);
+    letter-spacing: -0.03em; line-height: 1;
+  }
+  .sec-head .sub { font-family: var(--mono); font-size: 12px; color: var(--muted); text-transform: uppercase; margin-bottom: 8px; }
+  .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface);
+    font-size: 13px; font-weight: 500; color: var(--muted); transition: all .2s;
+  }
+  .chip:hover, .chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .nav-arrow {
+    width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 16px; transition: all .2s;
+  }
+  .nav-arrow:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
-  /* ---------- DETTAGLIO SEZIONE ---------- */
-  #detail { position: fixed; inset: 0; z-index: 50; background: var(--bg); overflow-y: auto; overscroll-behavior: contain;
-            padding: 0 var(--gutter-r) 48px var(--gutter-l); }
-  #detail[hidden] { display: none; }
-  .d-inner { max-width: 1100px; margin: 0 auto; }
-  .d-bar { position: sticky; top: 0; padding: calc(12px + env(safe-area-inset-top, 0px)) 0 12px; background: var(--bg); z-index: 2; }
-  .back { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 8px 18px; font-size: 14px; }
-  .back:hover { border-color: var(--fg); }
-  .d-inner h2.d-title { margin: 24px 0 8px; font: 400 clamp(36px, 7vw, 72px)/1 var(--display); letter-spacing: -0.01em; text-transform: none; color: var(--fg); }
-  .d-intro { margin: 0 0 32px; max-width: 560px; color: var(--muted); font-size: 18px; }
-  .items { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
-  .item { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--bg); text-decoration: none; }
-  a.item:hover { border-color: var(--fg); }
-  .item .art { aspect-ratio: 4 / 3; border-bottom: 1px solid var(--line); }
-  .item .body { padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-  .item h3 { margin: 0; font-size: 18px; font-weight: 700; }
-  .item p { margin: 0; color: var(--muted); font-size: 15px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tags span { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
+  /* ---------- HORIZONTAL REEL (DRIBBBLE 27611089 STYLE) ---------- */
+  .reel-wrap {
+    padding: 0 var(--pad) clamp(40px, 5vw, 72px);
+    border-bottom: 1px solid var(--line);
+  }
+  .reel {
+    display: flex; gap: 20px;
+    overflow-x: auto; scroll-snap-type: x mandatory;
+    padding-bottom: 14px;
+    scrollbar-width: thin; scrollbar-color: var(--ink) var(--line);
+  }
+  .reel::-webkit-scrollbar { height: 6px; }
+  .reel::-webkit-scrollbar-track { background: var(--line); border-radius: 99px; }
+  .reel::-webkit-scrollbar-thumb { background: var(--ink); border-radius: 99px; }
 
-  @media (max-width: 560px) { .hint .h-text { display: none; } nav button { padding: 4px 8px; } .lang { margin-left: 4px; } }
+  .media-card {
+    flex: 0 0 clamp(270px, 28vw, 370px);
+    scroll-snap-align: start;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    cursor: pointer;
+  }
+  .media-card:hover { transform: translateY(-4px); border-color: var(--ink); box-shadow: 0 18px 40px rgba(0,0,0,0.08); }
+  .media-box {
+    position: relative; width: 100%; aspect-ratio: 4 / 5; background: #121215; overflow: hidden;
+  }
+  .media-box.wide { aspect-ratio: 16 / 10; }
+  .media-box video, .media-box img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform .5s ease;
+  }
+  .media-card:hover .media-box img, .media-card:hover .media-box video { transform: scale(1.03); }
+  .media-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: rgba(13,13,15,0.78); color: #fff; backdrop-filter: blur(6px);
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 4px 9px; border-radius: 999px;
+  }
+  .play-pill {
+    position: absolute; right: 12px; bottom: 12px;
+    background: rgba(255,255,255,0.92); color: var(--ink);
+    font-family: var(--mono); font-size: 11px; font-weight: 500;
+    padding: 5px 10px; border-radius: 999px;
+  }
+  .media-info { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; }
+  .media-info .kicker { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; }
+  .media-info h3 { font-family: var(--display); font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+  .media-info p { font-size: 13.5px; color: var(--muted); }
+
+  /* ---------- PROJECTS INDEX (SWISS EDITORIAL GRID) ---------- */
+  .index-sec { border-bottom: 1px solid var(--line); }
+  .proj-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+  }
+  .proj-row {
+    padding: clamp(20px, 2.8vw, 32px) var(--pad);
+    border-bottom: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    background: var(--bg);
+    display: flex; flex-direction: column; gap: 10px;
+    transition: background .2s ease;
+  }
+  .proj-row:nth-child(2n) { border-right: 0; }
+  .proj-row:hover { background: var(--surface); }
+  .proj-top {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+    font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase;
+  }
+  .proj-row h3 {
+    font-family: var(--display); font-weight: 700; font-size: clamp(20px, 2vw, 26px); letter-spacing: -0.02em;
+  }
+  .proj-row p { font-size: 14.5px; color: #3d3d40; max-width: 520px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .tags span {
+    font-family: var(--mono); font-size: 11px; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; background: var(--surface);
+  }
+
+  /* ---------- CONTACT FOOTER ---------- */
+  .contact {
+    padding: clamp(48px, 7vw, 96px) var(--pad) 40px;
+    background: var(--ink); color: var(--bg);
+  }
+  .contact-top {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px;
+    padding-bottom: 36px; border-bottom: 1px solid rgba(255,255,255,0.14);
+  }
+  .contact h2 {
+    font-family: var(--display); font-weight: 800;
+    font-size: clamp(34px, 6vw, 76px); line-height: 0.95; letter-spacing: -0.03em;
+  }
+  .contact-sub { max-width: 420px; font-size: 15px; color: rgba(246,245,240,0.72); }
+  .social-grid {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px; margin-top: 28px;
+  }
+  .social-btn {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 18px; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.03);
+    font-size: 14px; font-weight: 500; transition: all .2s;
+  }
+  .social-btn:hover { background: var(--bg); color: var(--ink); border-color: var(--bg); transform: translateY(-2px); }
+  .social-btn small { font-family: var(--mono); font-size: 11px; opacity: 0.65; }
+  .foot-bar {
+    margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    font-family: var(--mono); font-size: 11px; color: rgba(246,245,240,0.5); text-transform: uppercase;
+  }
+
+  /* ---------- LIGHTBOX ---------- */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(10,10,12,0.92); backdrop-filter: blur(10px);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .lightbox.open { display: flex; }
+  .lb-inner {
+    position: relative; max-width: min(960px, 96vw); max-height: 92svh;
+    display: flex; flex-direction: column; gap: 12px; align-items: center;
+  }
+  .lb-media video, .lb-media img {
+    max-width: 100%; max-height: 76svh; border-radius: 12px; background: #000; display: block;
+  }
+  .lb-meta { color: #f6f5f0; text-align: center; max-width: 640px; }
+  .lb-meta h3 { font-family: var(--display); font-size: 22px; }
+  .lb-meta p { font-size: 14px; color: rgba(246,245,240,0.72); margin-top: 4px; }
+  .lb-close {
+    position: fixed; top: 18px; right: 20px;
+    width: 42px; height: 42px; border-radius: 50%;
+    background: rgba(255,255,255,0.14); color: #fff; font-size: 20px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .lb-close:hover { background: #fff; color: #000; }
+
+  /* ---------- MOBILE RESPONSIVE ---------- */
+  @media (max-width: 900px) {
+    .hero { min-height: auto; }
+    .hero-split { grid-template-columns: 1fr; }
+    .hero-left { border-right: 0; border-bottom: 1px solid var(--line); }
+    .hero-right { height: 420px; min-height: 360px; }
+    .proj-grid { grid-template-columns: 1fr; }
+    .proj-row { border-right: 0; }
+    .social-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .social-grid .social-btn:last-child { grid-column: span 2; }
+  }
+  @media (max-width: 560px) {
+    .nav-links { display: none; }
+    .hero-meta { grid-template-columns: 1fr; gap: 12px; }
+    .media-card { flex: 0 0 82vw; }
+    .nav-arrow { display: none; }
+  }
 </style>
 </head>
 <body>
 
-<nav aria-label="Sections">
-  <button type="button" data-go="work" data-i18n="nav_work">Work</button>
-  <button type="button" data-go="about" data-i18n="nav_about">About</button>
-  <button type="button" data-go="contact" data-i18n="nav_contact">Contact</button>
-  <span class="lang" role="group" aria-label="Language">
-    <button type="button" data-lang="it" aria-pressed="false">IT</button>
-    <button type="button" data-lang="en" aria-pressed="true">EN</button>
-  </span>
-</nav>
-
-<header class="hero">
-  <canvas id="face" aria-label="Portrait of Umberto made of particles. The eyes follow your cursor and the face changes expression when you click it."></canvas>
-  <div class="hero-text">
-    <div>
-      <h1>Umberto</h1>
-      <p class="tagline rainbow" data-i18n="tagline">I imagine and create.</p>
+<header class="topbar">
+  <a href="#" class="brand"><span class="dot"></span>UMBERTO COPPOLA</a>
+  <nav class="nav-links">
+    <a href="#showcase" data-i18n="nav_reel">Media &amp; AI</a>
+    <a href="#projects" data-i18n="nav_proj">Progetti</a>
+    <a href="#contact" data-i18n="nav_contact">Contatti</a>
+  </nav>
+  <div class="nav-right">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="it" class="on">IT</button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="es">ES</button>
+      <button type="button" data-lang="de">DE</button>
+      <button type="button" data-lang="fr">FR</button>
     </div>
-    <div class="hint">
-      <span class="h-text"><span data-i18n="hint1">move your mouse or tilt your phone</span></span>
-      <br><button id="gyro" type="button" data-i18n="gyro">Enable motion</button>
-    </div>
+    <button type="button" class="cta-btn" data-open-contact data-i18n="cta_write">Scrivimi ↗</button>
   </div>
 </header>
 
-<main>
-  <section id="work" style="margin-top:0;border-top:0;padding-top:48px">
-    <h2 data-i18n="work">Work</h2>
-    <div class="cards" id="cards"></div>
-  </section>
-
-  <section id="about">
-    <h2 data-i18n="about">About</h2>
-    <div class="about">
-      <p class="where" data-i18n="where">Naples · 1981</p>
-      <p data-i18n="bio1"></p>
-      <p data-i18n="bio2"></p>
+<section class="hero">
+  <div class="hero-split">
+    <div class="hero-left">
+      <div>
+        <div class="eyebrow">
+          <span class="pill"><i></i><span data-i18n="avail">Disponibile per progetti selezionati</span></span>
+          <span>NAPLES · ITALY</span>
+        </div>
+        <h1 class="hero-headline" data-i18n="hero_headline">Sempre alla ricerca<br>di nuove soluzioni.</h1>
+        <p class="bio" data-i18n="bio">
+          <strong>Graphic Designer (ISD Napoli), Developer &amp; Local AI Builder.</strong>
+          Nato tra hardware, grafica editoriale e identità visiva — dalla segnaletica industriale per <strong>Vesoi</strong> alle mappe della Costiera Amalfitana con <strong>Ripan</strong>, passando per esperienze in Scozia e Stati Uniti. Oggi progetto e costruisco app operative, temi e-commerce, plugin, mondi interattivi e produzioni video e 3D generate interamente in locale.
+        </p>
+      </div>
+      <div class="hero-meta">
+        <div><span data-i18n="m1_l">Formazione</span><b>ISD Napoli · Design</b></div>
+        <div><span data-i18n="m2_l">Focus</span><b data-i18n="m2_v">Design · Web · App · Local AI</b></div>
+        <div><span data-i18n="m3_l">Lingue</span><b data-i18n="m3_v">IT · EN (Fluente)</b></div>
+      </div>
     </div>
-  </section>
 
-  <section id="contact">
-    <h2 data-i18n="contact">Contact</h2>
-    <p class="contact-note" data-i18n="contact_note">Contact details coming soon.</p>
-  </section>
-</main>
-<footer>© <span id="year"></span> Umberto · <span data-i18n="footer">Made of particles</span></footer>
+    <div class="hero-right">
+      <canvas id="profileCanvas" aria-label="Side profile particle portrait of Umberto Coppola"></canvas>
+      <div class="canvas-caption">
+        <span data-i18n="cap_l">Profilo generato in particelle</span>
+        <span data-i18n="cap_r">Muovi il cursore o tocca</span>
+      </div>
+    </div>
+  </div>
+</section>
 
-<div id="detail" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden>
-  <div class="d-inner">
-    <div class="d-bar"><button type="button" class="back" id="back"></button></div>
-    <h2 class="d-title" id="d-title"></h2>
-    <p class="d-intro" id="d-intro"></p>
-    <div class="items" id="items"></div>
+<section id="showcase">
+  <div class="sec-head">
+    <div>
+      <div class="sub" data-i18n="reel_sub">01 · Produzioni Reali Generate in Locale</div>
+      <h2 data-i18n="reel_title">Video, Cinema &amp; 3D</h2>
+    </div>
+    <div class="controls">
+      <button type="button" class="nav-arrow" id="prevReel" aria-label="Scroll left">←</button>
+      <button type="button" class="nav-arrow" id="nextReel" aria-label="Scroll right">→</button>
+    </div>
+  </div>
+  <div class="reel-wrap">
+    <div class="reel" id="reel"></div>
+  </div>
+</section>
+
+<section id="projects" class="index-sec">
+  <div class="sec-head">
+    <div>
+      <div class="sub" data-i18n="idx_sub">02 · Prodotti, App, Siti &amp; Plugin</div>
+      <h2 data-i18n="idx_title">Progetti Selezionati</h2>
+    </div>
+    <div class="controls" id="filters"></div>
+  </div>
+  <div class="proj-grid" id="projGrid"></div>
+</section>
+
+<footer id="contact" class="contact">
+  <div class="contact-top">
+    <div>
+      <h2 data-i18n="c_title">Parliamone.</h2>
+      <p class="contact-sub" style="margin-top:14px" data-i18n="c_sub">
+        Collaborazioni su design, sviluppo web, app su misura, e-commerce e produzione visiva AI locale.
+      </p>
+    </div>
+    <button type="button" class="cta-btn light" data-open-contact data-i18n="cta_start">Raccontami il tuo progetto ↗</button>
+  </div>
+  <div class="social-grid">
+    <a class="social-btn" href="https://x.com/umb_c" target="_blank" rel="noopener"><span>Twitter / X</span><small>@umb_c ↗</small></a>
+    <a class="social-btn" href="https://www.instagram.com/" target="_blank" rel="noopener"><span>Instagram</span><small>Profile ↗</small></a>
+    <a class="social-btn" href="https://www.tiktok.com/" target="_blank" rel="noopener"><span>TikTok</span><small>Profile ↗</small></a>
+    <a class="social-btn" href="https://www.facebook.com/" target="_blank" rel="noopener"><span>Facebook</span><small>Page ↗</small></a>
+    <a class="social-btn" href="mailto:umberto.c@gmail.com"><span>Email</span><small>umberto.c@gmail.com ↗</small></a>
+  </div>
+  <div class="foot-bar">
+    <span>© <span id="yr"></span> Umberto Coppola</span>
+    <span>Naples · Design · Code · Local AI</span>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="cmTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <h3 id="cmTitle" data-i18n="f_title">A cosa sei interessato?</h3>
+        <p data-i18n="f_sub">Seleziona uno o più ambiti e lasciami due righe.</p>
+      </div>
+      <button type="button" class="modal-x" id="cmClose" aria-label="Close">×</button>
+    </div>
+    <form id="contactForm">
+      <div class="f-group">
+        <span class="f-label" data-i18n="f_topics">Interesse</span>
+        <div class="topic-grid" id="topicGrid"></div>
+      </div>
+      <div class="f-row">
+        <div class="f-group">
+          <label class="f-label" for="fName" data-i18n="f_name">Nome</label>
+          <input class="f-input" id="fName" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="f-group">
+          <label class="f-label" for="fEmail" data-i18n="f_email">Email</label>
+          <input class="f-input" id="fEmail" name="email" type="email" autocomplete="email" required>
+        </div>
+      </div>
+      <div class="f-group">
+        <label class="f-label" for="fMsg" data-i18n="f_msg">Messaggio</label>
+        <textarea class="f-textarea" id="fMsg" name="message" required></textarea>
+      </div>
+      <button type="submit" class="f-submit" id="fSubmit" data-i18n="f_send">Invia messaggio ↗</button>
+      <div class="f-status" id="fStatus"></div>
+    </form>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <button type="button" class="lb-close" id="lbClose" aria-label="Close">×</button>
+  <div class="lb-inner">
+    <div class="lb-media" id="lbMedia"></div>
+    <div class="lb-meta">
+      <h3 id="lbTitle"></h3>
+      <p id="lbDesc"></p>
+    </div>
   </div>
 </div>
 
 <script>
-/* =====================================================================
-   CONTENUTI: modifica qui testi, sezioni e progetti.
-   Ogni elemento può avere  img: 'images/nome.jpg'  e  link: 'https://...'
-   ===================================================================== */
-const PH = 'Short description goes here.';
-const PH_IT = 'Breve descrizione da inserire.';
-const SECTIONS = [
-  { id: 'art-design', title: { en: 'Art & Design', it: 'Arte e Design' },
-    intro: { en: 'Illustration, visual identity and experiments.', it: 'Illustrazione, identità visiva ed esperimenti.' }, cover: null, dots: ['1.8px', '13px', '135deg'],
-    items: [
-      { title: { en: 'Artwork 01', it: 'Opera 01' }, desc: { en: PH, it: PH_IT } },
-      { title: { en: 'Artwork 02', it: 'Opera 02' }, desc: { en: PH, it: PH_IT } },
-      { title: { en: 'Artwork 03', it: 'Opera 03' }, desc: { en: PH, it: PH_IT } },
-      { title: { en: 'Artwork 04', it: 'Opera 04' }, desc: { en: PH, it: PH_IT } },
-    ] },
-  { id: 'web', title: { en: 'Web', it: 'Web' },
-    intro: { en: 'Websites and Shopify themes, designed and built end to end.', it: 'Siti web e temi Shopify, progettati e sviluppati da zero.' }, cover: null, dots: ['2.2px', '16px', '200deg'],
-    items: [
-      { title: { en: 'Website name', it: 'Nome del sito' }, desc: { en: PH, it: PH_IT }, tags: ['Website'] },
-      { title: { en: 'Website name', it: 'Nome del sito' }, desc: { en: PH, it: PH_IT }, tags: ['Website'] },
-      { title: { en: 'Shopify theme', it: 'Tema Shopify' }, desc: { en: PH, it: PH_IT }, tags: ['Shopify', 'Liquid'] },
-      { title: { en: 'Shopify theme', it: 'Tema Shopify' }, desc: { en: PH, it: PH_IT }, tags: ['Shopify', 'Liquid'] },
-    ] },
-  { id: 'apps-tools', title: { en: 'Apps & Tools', it: 'App e Strumenti' },
-    intro: { en: 'Software built to solve real problems.', it: 'Software creato per risolvere problemi reali.' }, cover: null, dots: ['1.4px', '11px', '160deg'],
-    items: [
-      { title: 'Lamape Ops', desc: { en: PH, it: PH_IT }, tags: ['Tool'] },
-      { title: 'Lesto', desc: { en: PH, it: PH_IT }, tags: ['App'] },
-      { title: 'WooCommerce Pusher', desc: { en: PH, it: PH_IT }, tags: ['WooCommerce', 'Plugin'] },
-      { title: { en: 'Another project', it: 'Un altro progetto' }, desc: { en: PH, it: PH_IT }, tags: ['Tool'] },
-    ] },
-  { id: 'marketing', title: { en: 'Marketing', it: 'Marketing' },
-    intro: { en: 'Ad creatives and campaigns.', it: 'Creatività pubblicitarie e campagne.' }, cover: null, dots: ['2.6px', '18px', '120deg'],
-    items: [
-      { title: { en: 'Ad creative 01', it: 'Inserzione 01' }, desc: { en: PH, it: PH_IT } },
-      { title: { en: 'Ad creative 02', it: 'Inserzione 02' }, desc: { en: PH, it: PH_IT } },
-      { title: { en: 'Ad creative 03', it: 'Inserzione 03' }, desc: { en: PH, it: PH_IT } },
-      { title: { en: 'Ad creative 04', it: 'Inserzione 04' }, desc: { en: PH, it: PH_IT } },
-    ] },
-];
-
 const I18N = {
-  en: {
-    nav_work: 'Work', nav_about: 'About', nav_contact: 'Contact', work: 'Work', about: 'About', contact: 'Contact',
-    tagline: 'I imagine and create.', hint1: 'move your mouse or tilt your phone', gyro: 'Enable motion',
-    where: 'Naples · 1981',
-    bio1: 'Born in Naples in 1981. I fell for computers as a kid and never got out. My first program was a text adventure that only I could finish, and I took apart every machine in the house to see where the noises came from.',
-    bio2: 'Today I experiment with local AI and use it to improve production processes: models running on our own hardware, wired into the real work of getting things made.',
-    contact_note: 'Contact details coming soon.', footer: 'Made of particles', back: '← Back', one: 'project', many: 'projects',
-  },
   it: {
-    nav_work: 'Lavori', nav_about: 'Chi sono', nav_contact: 'Contatti', work: 'Lavori', about: 'Chi sono', contact: 'Contatti',
-    tagline: 'Immagino e creo.', hint1: 'muovi il mouse o inclina il telefono', gyro: 'Attiva i sensori',
-    where: 'Napoli · 1981',
-    bio1: 'Nato a Napoli nel 1981. Da bambino mi sono innamorato dei computer e non ne sono più uscito. Il mio primo programma è stata un’avventura testuale che riuscivo a finire solo io, e smontavo ogni macchina di casa per capire da dove venivano i rumori.',
-    bio2: 'Oggi sperimento l’AI locale e la uso per migliorare i processi produttivi: modelli che girano sul nostro hardware, collegati al lavoro vero di chi produce.',
-    contact_note: 'Contatti in arrivo.', footer: 'Fatto di particelle', back: '← Indietro', one: 'progetto', many: 'progetti',
+    nav_reel: "Media & AI", nav_proj: "Progetti", nav_contact: "Contatti",
+    cta_write: "Scrivimi ↗", cta_start: "Raccontami il tuo progetto ↗",
+    hero_headline: "Sempre alla ricerca<br>di nuove soluzioni.",
+    avail: "Disponibile per progetti selezionati",
+    bio: "<strong>Graphic Designer (ISD Napoli), Developer &amp; Local AI Builder.</strong> Nato tra hardware, grafica editoriale e identità visiva — dalla segnaletica e manualistica per <strong>Vesoi</strong> alle mappe della Costiera Amalfitana con <strong>Ripan</strong>, passando per esperienze in Scozia e Stati Uniti. Oggi progetto e costruisco app operative, temi e-commerce, plugin, mondi interattivi e produzioni video e 3D generate interamente in locale.",
+    m1_l: "Formazione", m2_l: "Focus", m2_v: "Design · Web · App · Local AI", m3_l: "Lingue", m3_v: "IT · EN (Fluente)",
+    cap_l: "Profilo generato in particelle", cap_r: "Muovi il cursore o tocca",
+    reel_sub: "01 · Produzioni Reali Generate in Locale", reel_title: "Video, Cinema & 3D",
+    idx_sub: "02 · Prodotti, App, Siti & Plugin", idx_title: "Progetti Selezionati",
+    c_title: "Parliamone.", c_sub: "Collaborazioni su design, sviluppo web, app su misura, e-commerce e produzione visiva AI locale.",
+    all: "Tutti", ai: "AI & Media", apps: "App & Plugin", web: "Web & Mondi", design: "Design & Brand",
+    watch: "Apri ↗",
+    f_title: "A cosa sei interessato?", f_sub: "Seleziona uno o più ambiti e lasciami due righe.",
+    f_topics: "Interesse", f_name: "Nome", f_email: "Email", f_msg: "Messaggio",
+    f_ph_msg: "Raccontami brevemente cosa vuoi realizzare...",
+    f_send: "Invia messaggio ↗", f_sending: "Invio in corso...",
+    f_ok: "Messaggio inviato! Ti risponderò al più presto.",
+    f_mailto: "Apertura client email per completare l'invio...",
+    topics: ["Design & Brand", "Web & E-commerce", "App & Software", "AI Video & 3D", "Altro"]
   },
+  en: {
+    nav_reel: "Media & AI", nav_proj: "Projects", nav_contact: "Contact",
+    cta_write: "Write me ↗", cta_start: "Tell me about your project ↗",
+    hero_headline: "Always looking for<br>better solutions.",
+    avail: "Available for selected projects",
+    bio: "<strong>Graphic Designer (ISD Naples), Developer &amp; Local AI Builder.</strong> Grounded in hardware, editorial design, and visual identity — from corporate signage and manuals for <strong>Vesoi</strong> to Amalfi Coast tourist maps with <strong>Ripan</strong>, plus international experience in Scotland and the United States. Today I design and build operational apps, e-commerce themes, plugins, interactive worlds, and 100% local AI video &amp; 3D productions.",
+    m1_l: "Education", m2_l: "Focus", m2_v: "Design · Web · Apps · Local AI", m3_l: "Languages", m3_v: "IT · EN (Fluent)",
+    cap_l: "Particle side profile", cap_r: "Move cursor or touch",
+    reel_sub: "01 · Real Locally Generated Productions", reel_title: "Video, Cinema & 3D",
+    idx_sub: "02 · Products, Apps, Websites & Plugins", idx_title: "Selected Projects",
+    c_title: "Let's talk.", c_sub: "Available for design, web development, custom apps, e-commerce, and local AI visual production.",
+    all: "All", ai: "AI & Media", apps: "Apps & Plugins", web: "Web & Worlds", design: "Design & Brand",
+    watch: "Open ↗",
+    f_title: "What are you interested in?", f_sub: "Pick one or more areas and drop me a quick note.",
+    f_topics: "Topic", f_name: "Name", f_email: "Email", f_msg: "Message",
+    f_ph_msg: "Tell me briefly what you'd like to build...",
+    f_send: "Send message ↗", f_sending: "Sending...",
+    f_ok: "Message sent! I'll get back to you soon.",
+    f_mailto: "Opening your email client to finish sending...",
+    topics: ["Design & Brand", "Web & E-commerce", "Apps & Software", "AI Video & 3D", "Other"]
+  },
+  es: {
+    nav_reel: "Media & AI", nav_proj: "Proyectos", nav_contact: "Contacto",
+    cta_write: "Escríbeme ↗", cta_start: "Cuéntame tu proyecto ↗",
+    hero_headline: "Siempre buscando<br>nuevas soluciones.",
+    avail: "Disponible para proyectos seleccionados",
+    bio: "<strong>Diseñador Gráfico (ISD Nápoles), Desarrollador &amp; Local AI Builder.</strong> Formado entre hardware, diseño editorial e identidad visual — desde señalética y manuales para <strong>Vesoi</strong> hasta mapas turísticos de la Costa Amalfitana con <strong>Ripan</strong>, además de experiencia en Escocia y Estados Unidos. Hoy diseño y creo apps operativas, temas e-commerce, plugins, mundos interactivos y producciones de vídeo y 3D generadas totalmente en local.",
+    m1_l: "Formación", m2_l: "Enfoque", m2_v: "Diseño · Web · Apps · Local AI", m3_l: "Idiomas", m3_v: "IT · EN (Fluido)",
+    cap_l: "Perfil generado en partículas", cap_r: "Mueve el cursor o toca",
+    reel_sub: "01 · Producciones Reales Generadas en Local", reel_title: "Vídeo, Cine & 3D",
+    idx_sub: "02 · Productos, Apps, Sitios & Plugins", idx_title: "Proyectos Seleccionados",
+    c_title: "Hablemos.", c_sub: "Colaboraciones en diseño, desarrollo web, apps a medida, e-commerce y producción visual AI local.",
+    all: "Todos", ai: "AI & Media", apps: "Apps & Plugins", web: "Web & Mundos", design: "Diseño & Marca",
+    watch: "Abrir ↗",
+    f_title: "¿En qué estás interesado?", f_sub: "Elige una o más áreas y escríbeme unas líneas.",
+    f_topics: "Interés", f_name: "Nombre", f_email: "Email", f_msg: "Mensaje",
+    f_ph_msg: "Cuéntame brevemente qué te gustaría crear...",
+    f_send: "Enviar mensaje ↗", f_sending: "Enviando...",
+    f_ok: "¡Mensaje enviado! Te responderé muy pronto.",
+    f_mailto: "Abriendo tu cliente de correo para completar el envío...",
+    topics: ["Diseño & Marca", "Web & E-commerce", "Apps & Software", "AI Vídeo & 3D", "Otro"]
+  },
+  de: {
+    nav_reel: "Media & AI", nav_proj: "Projekte", nav_contact: "Kontakt",
+    cta_write: "Schreib mir ↗", cta_start: "Erzähl mir von deinem Projekt ↗",
+    hero_headline: "Immer auf der Suche<br>nach neuen Lösungen.",
+    avail: "Verfügbar für ausgewählte Projekte",
+    bio: "<strong>Grafikdesigner (ISD Neapel), Entwickler &amp; Local AI Builder.</strong> Verwurzelt in Hardware, Editorial Design und visueller Identität — von Beschilderung und Handbüchern für <strong>Vesoi</strong> bis zu Karten der Amalfiküste für <strong>Ripan</strong>, ergänzt durch Erfahrungen in Schottland und den USA. Heute gestalte und entwickle ich operative Apps, E-Commerce-Themes, Plugins, interaktive Welten sowie vollständig lokal generierte KI-Video- &amp; 3D-Produktionen.",
+    m1_l: "Ausbildung", m2_l: "Fokus", m2_v: "Design · Web · Apps · Local AI", m3_l: "Sprachen", m3_v: "IT · EN (Fließend)",
+    cap_l: "Partikel-Seitenprofil", cap_r: "Cursor bewegen oder tippen",
+    reel_sub: "01 · Echte Lokal Generierte Produktionen", reel_title: "Video, Kino & 3D",
+    idx_sub: "02 · Produkte, Apps, Websites & Plugins", idx_title: "Ausgewählte Projekte",
+    c_title: "Sprechen wir.", c_sub: "Zusammenarbeit in Design, Webentwicklung, maßgeschneiderten Apps, E-Commerce und lokaler KI-Produktion.",
+    all: "Alle", ai: "AI & Media", apps: "Apps & Plugins", web: "Web & Welten", design: "Design & Brand",
+    watch: "Öffnen ↗",
+    f_title: "Woran bist du interessiert?", f_sub: "Wähle ein oder mehrere Themen und schreib mir kurz.",
+    f_topics: "Interesse", f_name: "Name", f_email: "E-Mail", f_msg: "Nachricht",
+    f_ph_msg: "Beschreib kurz, was du umsetzen möchtest...",
+    f_send: "Nachricht senden ↗", f_sending: "Wird gesendet...",
+    f_ok: "Nachricht gesendet! Ich melde mich bald.",
+    f_mailto: "E-Mail-Programm wird zum Absenden geöffnet...",
+    topics: ["Design & Brand", "Web & E-Commerce", "Apps & Software", "AI Video & 3D", "Sonstiges"]
+  },
+  fr: {
+    nav_reel: "Media & AI", nav_proj: "Projets", nav_contact: "Contact",
+    cta_write: "Écrivez-moi ↗", cta_start: "Parlez-moi de votre projet ↗",
+    hero_headline: "Toujours à la recherche<br>de nouvelles solutions.",
+    avail: "Disponible pour des projets sélectionnés",
+    bio: "<strong>Graphiste (ISD Naples), Développeur &amp; Local AI Builder.</strong> Ancré dans le hardware, le design éditorial et l'identité visuelle — de la signalétique et des manuels pour <strong>Vesoi</strong> aux cartes de la Côte Amalfitaine avec <strong>Ripan</strong>, avec des expériences en Écosse et aux États-Unis. Aujourd'hui, je conçois et développe des apps opérationnelles, thèmes e-commerce, plugins, mondes interactifs et productions vidéo &amp; 3D générées entièrement en local.",
+    m1_l: "Formation", m2_l: "Focus", m2_v: "Design · Web · Apps · Local AI", m3_l: "Langues", m3_v: "IT · EN (Courant)",
+    cap_l: "Profil généré en particules", cap_r: "Bougez le curseur ou touchez",
+    reel_sub: "01 · Productions Réelles Générées en Local", reel_title: "Vidéo, Cinéma & 3D",
+    idx_sub: "02 · Produits, Apps, Sites & Plugins", idx_title: "Projets Sélectionnés",
+    c_title: "Parlons-en.", c_sub: "Collaborations en design, développement web, apps sur mesure, e-commerce et production visuelle IA locale.",
+    all: "Tous", ai: "IA & Media", apps: "Apps & Plugins", web: "Web & Mondes", design: "Design & Marque",
+    watch: "Ouvrir ↗",
+    f_title: "Qu'est-ce qui vous intéresse ?", f_sub: "Sélectionnez un ou plusieurs domaines et laissez-moi un message.",
+    f_topics: "Intérêt", f_name: "Nom", f_email: "Email", f_msg: "Message",
+    f_ph_msg: "Décrivez brièvement ce que vous souhaitez réaliser...",
+    f_send: "Envoyer le message ↗", f_sending: "Envoi en cours...",
+    f_ok: "Message envoyé ! Je vous répondrai très vite.",
+    f_mailto: "Ouverture de votre client mail pour finaliser l'envoi...",
+    topics: ["Design & Marque", "Web & E-commerce", "Apps & Logiciels", "IA Vidéo & 3D", "Autre"]
+  }
 };
 
-/* ---------- lingua, schede e dettaglio ---------- */
-let lang = 'en';
-try { lang = localStorage.getItem('lang') || ''; } catch (_) {}
-if (lang !== 'it' && lang !== 'en') lang = /^it/i.test(navigator.language || '') ? 'it' : 'en';
-const tr = (x) => (typeof x === 'string' ? x : x[lang]);
-const $ = (s) => document.querySelector(s);
-const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.textContent = html; return e; };
-
-function art(src, dots, alt) {
-  const d = el('div', 'art' + (src ? '' : ' ph'));
-  if (src) { const i = new Image(); i.src = src; i.alt = alt || ''; i.loading = 'lazy'; d.appendChild(i); }
-  else if (dots) { d.style.setProperty('--d', dots[0]); d.style.setProperty('--g', dots[1]); d.style.setProperty('--a', dots[2]); }
-  return d;
-}
-function renderCards() {
-  const box = $('#cards'); box.textContent = '';
-  SECTIONS.forEach((s) => {
-    const b = el('button', 'sec-card'); b.type = 'button'; b.addEventListener('click', () => { location.hash = s.id; });
-    b.appendChild(art(s.cover, s.dots, tr(s.title)));
-    const m = el('div', 'meta'); m.appendChild(el('h3', '', tr(s.title)));
-    m.appendChild(el('span', 'count', s.items.length + ' ' + (s.items.length === 1 ? I18N[lang].one : I18N[lang].many) + ' →'));
-    b.appendChild(m); box.appendChild(b);
-  });
-}
-let lastFocus = null;
-function renderDetail() {
-  const id = decodeURIComponent(location.hash.slice(1));
-  const s = SECTIONS.find((x) => x.id === id), d = $('#detail');
-  if (!s) { if (!d.hidden) { d.hidden = true; document.body.classList.remove('lock'); if (lastFocus) lastFocus.focus(); } return; }
-  const opening = d.hidden;
-  $('#d-title').textContent = tr(s.title); $('#d-intro').textContent = tr(s.intro); $('#back').textContent = I18N[lang].back;
-  const box = $('#items'); box.textContent = '';
-  s.items.forEach((it, n) => {
-    const card = it.link ? el('a', 'item') : el('div', 'item');
-    if (it.link) { card.href = it.link; card.rel = 'noopener'; }
-    card.appendChild(art(it.img, s.dots.map((v, k) => (k === 2 ? (100 + n * 37) + 'deg' : v)), tr(it.title)));
-    const b = el('div', 'body'); b.appendChild(el('h3', '', tr(it.title)));
-    if (it.desc) b.appendChild(el('p', '', tr(it.desc)));
-    if (it.tags && it.tags.length) { const t = el('div', 'tags'); it.tags.forEach((x) => t.appendChild(el('span', '', x))); b.appendChild(t); }
-    card.appendChild(b); box.appendChild(card);
-  });
-  d.hidden = false; document.body.classList.add('lock');
-  if (opening) { lastFocus = document.activeElement; d.scrollTop = 0; $('#back').focus(); }
-}
-function applyLang() {
-  document.documentElement.lang = lang;
-  document.querySelectorAll('[data-i18n]').forEach((e) => { const v = I18N[lang][e.dataset.i18n]; if (v != null) e.textContent = v; });
-  document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-  renderCards(); renderDetail();
-}
-document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem('lang', lang); } catch (_) {} applyLang(); }));
-document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => {
-  if (location.hash) location.hash = '';
-  const t = document.getElementById(b.dataset.go); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}));
-$('#back').addEventListener('click', () => { location.hash = ''; });
-window.addEventListener('hashchange', renderDetail);
-window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#detail').hidden) location.hash = ''; });
-$('#year').textContent = new Date().getFullYear();
-applyLang();
-
-/* =====================================================================
-   RITRATTO DI PARTICELLE
-   - ogni particella nasce da un pixel scuro di assets/head-art.png
-   - niente è fisso: tutto respira, si scosta al passaggio del cursore e si ricompone
-   - gli occhi seguono il puntatore, battono le ciglia, le sopracciglia si alzano, il sorriso si allarga
-   Coordinate in pixel dell'immagine (768 x 1024).
-   ===================================================================== */
-const CONFIG = {
-  art: 'assets/head-art.png',
-  maxParticles: 30000,                                   // tetto di particelle (più alto = più dettaglio, più pesante)
-  eyeL: { x: 232, y: 492, r: 25, cx: 226, cy: 490, hw: 78, hh: 24 },   // occhio a sinistra di chi guarda
-  eyeR: { x: 520, y: 500, r: 27, cx: 505, cy: 498, hw: 70, hh: 28 },
-  browL: { x: 225, y: 428, hw: 100, hh: 30 },
-  browR: { x: 515, y: 442, hw: 115, hh: 36 },
-  mouth: { x: 388, y: 792, hw: 125, hh: 40 },
-  center: { x: 385, y: 500 },                            // centro del volto per lo sguardo
-};
-
-const canvas = document.getElementById('face');
-const ctx = canvas.getContext('2d');
-let W = 0, H = 0, DPR = 1, scale = 1, ox = 0, oy = 0, IW = 768, IH = 1024, P = null, N = 0;
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-const bell = (d) => { const t = clamp(1 - d * d, 0, 1); return t * t; };
-
-function build(img) {
-  IW = img.naturalWidth; IH = img.naturalHeight;
-  const off = document.createElement('canvas'); off.width = IW; off.height = IH;
-  const o = off.getContext('2d', { willReadFrequently: true });
-  o.drawImage(img, 0, 0);
-  const data = o.getImageData(0, 0, IW, IH).data;
-  const dk = (x, y) => 1 - data[((clamp(Math.round(y), 0, IH - 1) * IW) + clamp(Math.round(x), 0, IW - 1)) * 4] / 255;
-
-  let dark = 0; for (let i = 0; i < IW * IH; i++) if (data[i * 4] < 128) dark++;
-  const step = Math.max(2, Math.sqrt(dark / CONFIG.maxParticles));
-  const { eyeL, eyeR, browL, browR, mouth } = CONFIG;
-  const A = { hx: [], hy: [], rad: [], ph: [], wiL: [], wiR: [], wlL: [], wlR: [], wbL: [], wbR: [], wm: [], mdx: [] };
-  const rnd = Math.random;
-
-  for (let y = 0; y < IH; y += step) for (let x = 0; x < IW; x += step) {
-    const d = (dk(x, y) + dk(x + step / 2, y) + dk(x, y + step / 2) + dk(x + step / 2, y + step / 2)) / 4;
-    if (rnd() > smooth(0.10, 0.60, d)) continue;
-    const hx = x + rnd() * step, hy = y + rnd() * step;
-    A.hx.push(hx); A.hy.push(hy); A.rad.push(step * (0.30 + 0.46 * d)); A.ph.push(rnd() * 6.2832);
-    // iridi
-    const wi = (e) => 1 - smooth(e.r * 0.85, e.r * 1.2, Math.hypot(hx - e.x, hy - e.y));
-    A.wiL.push(wi(eyeL)); A.wiR.push(wi(eyeR));
-    // palpebre
-    const lid = (e) => { const u = Math.abs(hx - e.cx) / e.hw, v = Math.abs(hy - e.cy) / e.hh; return u < 1 && v < 1 ? bell(u) * bell(v) : 0; };
-    A.wlL.push(lid(eyeL)); A.wlR.push(lid(eyeR));
-    // sopracciglia
-    const br = (e) => { const u = Math.abs(hx - e.x) / e.hw, v = Math.abs(hy - e.y) / e.hh; return u < 1 && v < 1 ? bell(u * 0.85) * bell(v) : 0; };
-    A.wbL.push(br(browL)); A.wbR.push(br(browR));
-    // bocca
-    const mu = (hx - mouth.x) / mouth.hw, mv = (hy - mouth.y) / mouth.hh;
-    A.wm.push(Math.abs(mu) < 1 && Math.abs(mv) < 1 ? bell(mu * 0.9) * bell(mv * 0.9) : 0); A.mdx.push(clamp(mu, -1, 1));
-  }
-  N = A.hx.length;
-  const F = (k) => Float32Array.from(A[k]);
-  P = { hx: F('hx'), hy: F('hy'), rad: F('rad'), ph: F('ph'), wiL: F('wiL'), wiR: F('wiR'), wlL: F('wlL'), wlR: F('wlR'),
-        wbL: F('wbL'), wbR: F('wbR'), wm: F('wm'), mdx: F('mdx'),
-        x: new Float32Array(N), y: new Float32Array(N), vx: new Float32Array(N), vy: new Float32Array(N) };
-  for (let i = 0; i < N; i++) { const t = rnd() * 6.283, r = 500 + rnd() * 600; P.x[i] = IW / 2 + Math.cos(t) * r; P.y[i] = IH / 2 + Math.sin(t) * r; }
-}
-
-/* ---- layout: su schermo largo il volto sta a destra, su telefono sopra il nome ---- */
-let wide = true;
-function resize() {
-  DPR = Math.min(window.devicePixelRatio || 1, 2);
-  const r = canvas.getBoundingClientRect(); W = r.width; H = r.height;
-  canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
-  wide = W >= 900;
-  if (wide) { scale = Math.min(W * 0.46 / IW, (H - 76) / IH); ox = W * 0.67 - IW * scale / 2; oy = Math.max(52, (H - IH * scale) / 2 + 18); }
-  else { const textH = Math.min(170, H * 0.26); scale = Math.min(W * 0.9 / IW, (H - textH - 56) / IH); ox = (W - IW * scale) / 2; oy = 52; }
-}
-
-/* ---- sguardo, espressioni, input ---- */
-const gaze = { x: 0, y: 0, tx: 0, ty: 0 };
-const ptr = { x: -9999, y: -9999, on: false };
-const KEYS = ['smile', 'brow', 'squintL', 'squintR'];
-const ex = { blink: 0 }, exT = {};
-KEYS.forEach((k) => { ex[k] = 0; exT[k] = 0; });
-const EXPRESSIONS = [
-  { smile: 0.35, brow: 0.1,  squintL: 0.05, squintR: 0.05 },   // base: appena sorridente
-  { smile: 1,    brow: 0.3,  squintL: 0.4,  squintR: 0.4 },    // sorriso grande
-  { smile: 0.8,  brow: 0.2,  squintL: 1,    squintR: 0 },      // occhiolino
-  { smile: 0.5,  brow: 1,    squintL: -0.3, squintR: -0.3 },   // sorpresa
-  { smile: 0.3,  brow: 0.65, squintL: 0,    squintR: 0.3 },    // curioso
-  { smile: 1,    brow: 0.5,  squintL: 0.75, squintR: 0.75 },   // risata
-];
-let exIdx = 0, nextEx = performance.now() + 2500, lastInput = 0;
-function setExpression(i) {
-  exIdx = ((i % EXPRESSIONS.length) + EXPRESSIONS.length) % EXPRESSIONS.length;
-  KEYS.forEach((k) => { exT[k] = EXPRESSIONS[exIdx][k]; });
-  nextEx = performance.now() + (exIdx === 0 ? 2200 + Math.random() * 1800 : 1700 + Math.random() * 1300);
-}
-setExpression(0); KEYS.forEach((k) => { ex[k] = exT[k]; });
-let nextBlink = performance.now() + 2500, blinkT = -1;
-
-function setGazeFromPointer(cx, cy) {
-  const r = canvas.getBoundingClientRect();
-  gaze.tx = clamp((cx - (r.left + ox + CONFIG.center.x * scale)) / (r.width * 0.35), -1, 1);
-  gaze.ty = clamp((cy - (r.top + oy + CONFIG.center.y * scale)) / (r.height * 0.35), -1, 1);
-  ptr.x = cx - r.left; ptr.y = cy - r.top; ptr.on = true; lastInput = performance.now();
-}
-window.addEventListener('pointermove', (e) => setGazeFromPointer(e.clientX, e.clientY), { passive: true });
-window.addEventListener('pointerleave', () => { ptr.on = false; });
-function burst(cx, cy) {                                  // al tocco le particelle esplodono e si ricompongono
-  if (!P) return;
-  const bx = (cx - ox) / scale, by = (cy - oy) / scale, BR = 280;
-  for (let i = 0; i < N; i++) {
-    const dx = P.x[i] - bx, dy = P.y[i] - by, d2 = dx * dx + dy * dy;
-    if (d2 < BR * BR && d2 > 0.01) { const d = Math.sqrt(d2), k = 1 - d / BR; P.vx[i] += dx / d * k * 640; P.vy[i] += dy / d * k * 640; }
-  }
-}
-canvas.addEventListener('pointercancel', () => { ptr.on = false; });
-canvas.addEventListener('pointerdown', (e) => { setGazeFromPointer(e.clientX, e.clientY); burst(ptr.x, ptr.y); setExpression(exIdx === 0 ? 1 + Math.floor(Math.random() * (EXPRESSIONS.length - 1)) : exIdx + 1); });
-canvas.addEventListener('pointerup', (e) => { if (e.pointerType === 'touch') ptr.on = false; });
-
-let tiltBase = null, tiltOn = false, tiltAsked = false, tiltEvents = 0;
-const gyroBtn = document.getElementById('gyro');
-const dbg = /[?&]debug\b/.test(location.search) ? Object.assign(document.createElement('div'), { id: 'dbg' }) : null;
-if (dbg) { dbg.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99;font:12px/1.4 monospace;background:#111;color:#fff;padding:6px 8px;border-radius:6px;max-width:90vw'; document.body.appendChild(dbg); }
-function onTilt(e) {
-  tiltEvents++;
-  if (dbg) dbg.textContent = 'tilt eventi ' + tiltEvents + ' · gamma ' + (e.gamma == null ? '-' : e.gamma.toFixed(0)) + ' · beta ' + (e.beta == null ? '-' : e.beta.toFixed(0));
-  if (e.gamma == null || e.beta == null) return;
-  gyroBtn.style.display = 'none';                                                              // i sensori rispondono: il pulsante non serve
-  if (tiltBase == null) tiltBase = e.beta; else tiltBase += (e.beta - tiltBase) * 0.004;       // si ricalibra su come tieni il telefono
-  gaze.tx = clamp(e.gamma / 15, -1, 1); gaze.ty = clamp((e.beta - tiltBase) / 12, -1, 1); lastInput = performance.now();
-}
-function enableTilt() { if (tiltOn) return; tiltOn = true; window.addEventListener('deviceorientation', onTilt, true); }
-async function askTilt() {
-  tiltAsked = true;
-  try { const r = await DeviceOrientationEvent.requestPermission(); if (dbg) dbg.textContent = 'permesso: ' + r; } catch (err) { if (dbg) dbg.textContent = 'permesso errore: ' + err; }
-}
-if (window.DeviceOrientationEvent) {
-  enableTilt();                                                                // se il telefono non chiede il permesso (Android) funziona subito
-  if (typeof DeviceOrientationEvent.requestPermission === 'function' && matchMedia('(pointer: coarse)').matches) {   // iPhone: serve un gesto dell'utente
-    gyroBtn.style.display = 'inline-block';
-    gyroBtn.addEventListener('click', askTilt);
-    DeviceOrientationEvent.requestPermission().catch(() => {});             // se Safari ha già il permesso per questo sito, i sensori partono da soli
-    document.addEventListener('click', () => { if (!tiltAsked && tiltEvents === 0) askTilt(); }, true);   // anche il primo tocco qualsiasi chiede il permesso
-  }
-  if (dbg) setTimeout(() => { if (!tiltEvents) dbg.textContent = 'nessun evento dal sensore (permesso negato o sensore non disponibile)'; }, 3000);
-}
-
-/* ---- simulazione e disegno ---- */
-let last = performance.now(), t0 = last;
-function frame(now) {
-  requestAnimationFrame(frame);
-  if (!P || document.body.classList.contains('lock')) { last = now; return; }
-  const dt = Math.min(0.04, (now - last) / 1000); last = now;
-  const tt = (now - t0) / 1000;
-
-  if (now - lastInput > 4000) { gaze.tx = Math.sin(tt * 0.9) * 0.75; gaze.ty = Math.sin(tt * 0.6 + 1) * 0.3; }
-  const g = 1 - Math.pow(0.000002, dt);                    // sguardo veloce
-  gaze.x += (gaze.tx - gaze.x) * g; gaze.y += (gaze.ty - gaze.y) * g;
-
-  if (now > nextEx) setExpression(exIdx === 0 ? 1 + Math.floor(Math.random() * (EXPRESSIONS.length - 1)) : 0);
-  const ke = 1 - Math.pow(0.004, dt);
-  KEYS.forEach((k) => { ex[k] += (exT[k] - ex[k]) * ke; });
-  if (blinkT < 0 && now > nextBlink) blinkT = 0;
-  if (blinkT >= 0) { blinkT += dt / 0.17; ex.blink = Math.sin(clamp(blinkT, 0, 1) * Math.PI); if (blinkT >= 1) { blinkT = -1; ex.blink = 0; nextBlink = now + 2200 + Math.random() * 4200; } }
-
-  const { eyeL, eyeR } = CONFIG;
-  const sm = ex.smile, br = ex.brow;
-  const closeL = clamp(Math.max(ex.blink, ex.squintL), -0.4, 1), closeR = clamp(Math.max(ex.blink, ex.squintR), -0.4, 1);
-  const irisDX = gaze.x * 9, irisDY = gaze.y * 5;
-  const px = (ptr.x - ox) / scale, py = (ptr.y - oy) / scale, R = 130, R2 = R * R;
-  const kmax = (0.85 / dt) * (0.85 / dt);                  // oltre questa rigidità l'integrazione esplode
-  const kS = Math.min(60 + 300 * smooth(0, 1.8, tt), kmax), cD = 2 * Math.sqrt(kS) * 0.62;
-  const { hx, hy, rad, ph, wiL, wiR, wlL, wlR, wbL, wbR, wm, mdx, x, y, vx, vy } = P;
-  const mouthY = CONFIG.mouth.y;
-
-  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
-  ctx.fillStyle = '#0b0b0b'; ctx.beginPath();
-  for (let i = 0; i < N; i++) {
-    let tx = hx[i], ty = hy[i];
-    // iridi (le palpebre restano al loro posto)
-    const a = wiL[i], b = wiR[i];
-    if (a > 0) { tx += irisDX * a; ty += irisDY * a; }
-    if (b > 0) { tx += irisDX * b; ty += irisDY * b; }
-    // palpebre: si chiudono verso la linea dell'occhio
-    if (wlL[i] > 0) ty += (eyeL.cy - ty) * closeL * wlL[i] * 0.93;
-    if (wlR[i] > 0) ty += (eyeR.cy - ty) * closeR * wlR[i] * 0.93;
-    // sopracciglia
-    ty -= (wbL[i] + wbR[i]) * br * 11;
-    // sorriso: angoli in su e un po' all'esterno
-    const m = wm[i];
-    if (m > 0) { const q = Math.abs(mdx[i]); ty -= m * sm * (q * q * 20 - 3); tx += m * sm * mdx[i] * 8; }
-    // il respiro: la materia non sta mai ferma
-    tx += Math.sin(tt * 1.6 + hy[i] * 0.02 + ph[i]) * 1.1 + Math.sin(tt * 3.1 + ph[i] * 2) * 0.4;
-    ty += Math.cos(tt * 1.4 + hx[i] * 0.02 + ph[i]) * 1.1 + Math.cos(tt * 2.7 + ph[i] * 3) * 0.4 + Math.sin(tt * 1.2) * 1.4 * (hy[i] / IH);
-    // il cursore sposta le particelle come sabbia
-    if (ptr.on) {
-      const dx = x[i] - px, dy = y[i] - py, d2 = dx * dx + dy * dy;
-      if (d2 < R2 && d2 > 0.01) { const d = Math.sqrt(d2), k = 1 - d / R, f = k * k * 60; tx += dx / d * f - dy / d * f * 0.45; ty += dy / d * f + dx / d * f * 0.45; }
+const MEDIA_ITEMS = [
+  {
+    type: "video", src: "media/dance_3way.mp4", poster: "media/dance_3way.jpg",
+    kicker: "AI Cinema · Motion Transfer",
+    title: {
+      it: "Dance Ref2VA — Confronto 3-Way", en: "Dance Ref2VA — 3-Way Comparison",
+      es: "Dance Ref2VA — Comparativa 3-Way", de: "Dance Ref2VA — 3-Wege-Vergleich", fr: "Dance Ref2VA — Comparaison 3-Way"
+    },
+    desc: {
+      it: "Trasferimento coreografico live-action e restauro ad alta risoluzione generati in locale con audio originale.",
+      en: "Live-action choreography transfer and high-res restoration produced locally with original audio.",
+      es: "Transferencia coreográfica live-action y restauración en alta resolución producidas en local con audio original.",
+      de: "Live-Action-Choreografietransfer und hochauflösende Restaurierung lokal erstellt mit Originalton.",
+      fr: "Transfert chorégraphique live-action et restauration haute résolution produits en local avec audio original."
     }
-    const iris = a > 0 || b > 0, kk = iris ? Math.min(kS * (1 + 1.6 * Math.max(a, b)), kmax) : kS, cc = iris ? 2 * Math.sqrt(kk) * 0.9 : cD;   // iridi più rigide = più rapide
-    vx[i] += ((tx - x[i]) * kk - cc * vx[i]) * dt; vy[i] += ((ty - y[i]) * kk - cc * vy[i]) * dt;
-    x[i] += vx[i] * dt; y[i] += vy[i] * dt;
-    const r = Math.max(0.5, rad[i] * scale), cx = ox + x[i] * scale, cy = oy + y[i] * scale;
-    ctx.moveTo(cx + r, cy); ctx.arc(cx, cy, r, 0, 6.2832);
+  },
+  {
+    type: "video", src: "media/warrior_storm.mp4", poster: "media/warrior_storm.jpg",
+    kicker: "AI Cinema · Dark Fantasy",
+    title: { it: "Warrior in the Storm", en: "Warrior in the Storm", es: "Warrior in the Storm", de: "Warrior in the Storm", fr: "Warrior in the Storm" },
+    desc: {
+      it: "Sequenza cinematografica verticale ad alto impatto visivo prodotta su workstation locale.",
+      en: "High-impact vertical cinematic sequence produced on a local workstation.",
+      es: "Secuencia cinematográfica vertical de alto impacto visual producida en estación local.",
+      de: "Ausdrucksstarke vertikale Kinosequenz, produziert auf lokaler Workstation.",
+      fr: "Séquence cinématographique verticale à fort impact visuel produite sur station locale."
+    }
+  },
+  {
+    type: "video", src: "media/rally_alps.mp4", poster: "media/rally_alps.jpg",
+    kicker: "AI Cinema · Action",
+    title: { it: "Alpine Rally — High-Speed Shot", en: "Alpine Rally — High-Speed Shot", es: "Alpine Rally — Toma de Alta Velocidad", de: "Alpine Rally — High-Speed-Aufnahme", fr: "Alpine Rally — Plan Haute Vitesse" },
+    desc: {
+      it: "Ripresa dinamica di gara su passo alpino con fisica atmosferica e resa filmica.",
+      en: "Dynamic mountain rally sequence with atmospheric depth and filmic grading.",
+      es: "Secuencia dinámica de rally alpino con atmósfera realista y acabado cinematográfico.",
+      de: "Dynamische Alpen-Rallye-Sequenz mit atmosphärischer Tiefe und filmischem Look.",
+      fr: "Séquence dynamique de rallye alpin avec profondeur atmosphérique et rendu filmique."
+    }
+  },
+  {
+    type: "video", src: "media/woody_ko.mp4", poster: "media/woody_ko.jpg",
+    kicker: "AI Cinema · Character Consistency",
+    title: { it: "Ring KO — Character Action", en: "Ring KO — Character Action", es: "Ring KO — Acción de Personaje", de: "Ring KO — Charakter-Action", fr: "Ring KO — Action de Personnage" },
+    desc: {
+      it: "Scena d'azione 16:9 con coerenza del personaggio e audio sincronizzato.",
+      en: "16:9 action scene featuring character consistency and synchronized audio.",
+      es: "Escena de acción 16:9 con coherencia de personaje y audio sincronizado.",
+      de: "16:9-Actionszene mit konsistentem Charakter und synchronisiertem Audio.",
+      fr: "Scène d'action 16:9 avec cohérence du personnage et audio synchronisé."
+    }
+  },
+  {
+    type: "video", src: "media/alien_bazaar.mp4", poster: "media/alien_bazaar.jpg",
+    kicker: "AI Cinema · Sci-Fi",
+    title: { it: "Alien Bazaar Chase", en: "Alien Bazaar Chase", es: "Alien Bazaar Chase", de: "Alien Bazaar Chase", fr: "Alien Bazaar Chase" },
+    desc: {
+      it: "Inseguimento sci-fi in un mercato futuristico ad alta densità di dettagli.",
+      en: "Sci-fi chase sequence set in a densely detailed futuristic marketplace.",
+      es: "Persecución sci-fi en un mercado futurista con gran densidad de detalles.",
+      de: "Sci-Fi-Verfolgungsjagd in einem hochdetaillierten futuristischen Markt.",
+      fr: "Poursuite sci-fi dans un marché futuriste extrêmement détaillé."
+    }
+  },
+  {
+    type: "video", src: "media/monolith_scifi.mp4", poster: "media/monolith_scifi.jpg",
+    kicker: "AI Cinema · Visual Experiment",
+    title: { it: "The Monolith — Frame Transition", en: "The Monolith — Frame Transition", es: "The Monolith — Transición de Planos", de: "The Monolith — Bildübergang", fr: "The Monolith — Transition Cinématique" },
+    desc: {
+      it: "Transizione cinematica fluida tra due inquadrature chiave in stile sci-fi.",
+      en: "Smooth cinematic transition between keyframe compositions in sci-fi style.",
+      es: "Transición cinematográfica fluida entre dos planos clave en estilo sci-fi.",
+      de: "Fließender filmischer Übergang zwischen zwei Sci-Fi-Schlüsselbildern.",
+      fr: "Transition cinématographique fluide entre deux plans clés de science-fiction."
+    }
+  },
+  {
+    type: "image", src: "media/knight_3d.jpg",
+    kicker: "3D & Character Art",
+    title: { it: "Dark Knight — 3D & PBR Study", en: "Dark Knight — 3D & PBR Study", es: "Dark Knight — Estudio 3D & PBR", de: "Dark Knight — 3D- & PBR-Studie", fr: "Dark Knight — Étude 3D & PBR" },
+    desc: {
+      it: "Studio di personaggio 3D dark fantasy con texturing PBR 360° e turnaround rig-ready.",
+      en: "Dark fantasy 3D character study with 360° PBR texturing and rig-ready turnaround.",
+      es: "Estudio de personaje 3D dark fantasy con texturizado PBR 360° y turnaround rig-ready.",
+      de: "Dark-Fantasy-3D-Charakterstudie mit 360°-PBR-Texturierung und Rig-ready Turnaround.",
+      fr: "Étude de personnage 3D dark fantasy avec texturing PBR 360° et turnaround prêt au rig."
+    }
+  },
+  {
+    type: "image", src: "media/monster_3d.jpg",
+    kicker: "3D · Procedural Sculpture",
+    title: { it: "Abyssal Demon — 3D Asset", en: "Abyssal Demon — 3D Asset", es: "Abyssal Demon — Asset 3D", de: "Abyssal Demon — 3D-Asset", fr: "Abyssal Demon — Asset 3D" },
+    desc: {
+      it: "Scultura 3D interattiva generata in locale per visualizzazione real-time.",
+      en: "Interactive 3D creature asset generated locally for real-time visualization.",
+      es: "Escultura 3D interactiva generada en local para visualización en tiempo real.",
+      de: "Interaktive 3D-Kreatur, lokal erstellt für Echtzeit-Visualisierung.",
+      fr: "Sculpture 3D interactive générée en local pour visualisation en temps réel."
+    }
   }
-  ctx.fill();
+];
+
+const PROJECTS = [
+  { num: "01", cat: "ai", title: "Faster — Local Creative Studio",
+    desc: {
+      it: "Suite creativa locale unificata per generare video, character sheet, upscale e asset 3D in totale privacy sul proprio hardware.",
+      en: "Unified local creative workstation for video, character sheets, upscaling, and 3D assets running privately on personal hardware.",
+      es: "Suite creativa local unificada para generar vídeo, hojas de personaje, escalado y assets 3D con total privacidad en tu propio hardware.",
+      de: "Einheitliche lokale Kreativ-Suite für Video, Character Sheets, Upscaling und 3D-Assets – privat auf eigener Hardware.",
+      fr: "Suite créative locale unifiée pour générer vidéos, character sheets, upscales et assets 3D en toute confidentialité sur votre matériel."
+    },
+    tags: ["Local AI", "Video & 3D", "Desktop Studio"] },
+  { num: "02", cat: "ai", title: "Amber — Custom Language Model",
+    desc: {
+      it: "Modello linguistico multilingua proprietario addestrato in locale con console di monitoraggio e gestione dedicata.",
+      en: "Proprietary multilingual language model trained locally with a dedicated monitoring and control studio.",
+      es: "Modelo lingüístico multilingüe propio entrenado en local con consola dedicada de control y seguimiento.",
+      de: "Eigenes mehrsprachiges Sprachmodell, lokal trainiert mit eigener Monitoring- und Steuerungskonsole.",
+      fr: "Modèle de langage multilingue propriétaire entraîné en local avec console dédiée de suivi et de contrôle."
+    },
+    tags: ["Custom AI", "Multilingual", "Dashboard"] },
+  { num: "03", cat: "web", title: "Lamape — E-Commerce, Drop Editoriali & Ops",
+    desc: {
+      it: "Sito e-commerce fashion su Shopify con drop editoriali stagionali, restyling brand, assistente chatbot e piattaforma operativa Lamape Ops dedicata.",
+      en: "Fashion Shopify e-commerce website featuring seasonal editorial drops, brand restyling, chatbot assistant, and the bespoke Lamape Ops platform.",
+      es: "Sitio e-commerce de moda en Shopify con drops editoriales de temporada, rediseño de marca, chatbot y la plataforma operativa Lamape Ops.",
+      de: "Fashion-E-Commerce-Website auf Shopify mit saisonalen Editorial-Drops, Brand-Restyling, Chatbot und eigener Lamape-Ops-Plattform.",
+      fr: "Site e-commerce mode sur Shopify avec drops éditoriaux saisonniers, restyling de marque, chatbot et plateforme opérationnelle Lamape Ops."
+    },
+    tags: ["Shopify E-Commerce", "Editorial Drops", "Chatbot & Ops"] },
+  { num: "04", cat: "apps", title: "Lesto",
+    desc: {
+      it: "Applicazione operativa snella e veloce progettata per semplificare le attività quotidiane e azzerare l'attrito.",
+      en: "Fast, focused operational application built to remove daily workflow friction.",
+      es: "Aplicación operativa ágil y rápida diseñada para simplificar las tareas diarias sin fricción.",
+      de: "Schlanke, schnelle Arbeits-App, entwickelt um tägliche Abläufe reibungslos zu vereinfachen.",
+      fr: "Application opérationnelle rapide et épurée conçue pour simplifier les tâches quotidiennes."
+    },
+    tags: ["Productivity", "App", "UX"] },
+  { num: "05", cat: "apps", title: "Gestionale Full-Stack",
+    desc: {
+      it: "Suite gestionale completa per amministrazione, gestione clienti, dati e processi aziendali.",
+      en: "Complete end-to-end business management suite for administration, clients, and operational data.",
+      es: "Suite de gestión integral para administración, clientes, datos y procesos empresariales.",
+      de: "Umfassende Unternehmens-Management-Suite für Verwaltung, Kunden, Daten und Geschäftsprozesse.",
+      fr: "Suite de gestion complète pour l'administration, les clients, les données et les processus métier."
+    },
+    tags: ["Full-Stack", "Enterprise", "Management"] },
+  { num: "06", cat: "apps", title: "SnapList & WooCommerce Pusher",
+    desc: {
+      it: "Plugin WordPress/WooCommerce e uploader automatizzato per pubblicare rapidamente cataloghi, varianti e listini prodotto.",
+      en: "Custom WordPress/WooCommerce plugins and automated uploader for rapid catalog, variant, and pricing publishing.",
+      es: "Plugins WordPress/WooCommerce y cargador automatizado para publicar catálogos, variantes y tarifas al instante.",
+      de: "WordPress-/WooCommerce-Plugins und automatisierter Uploader zum schnellen Veröffentlichen von Katalogen und Varianten.",
+      fr: "Plugins WordPress/WooCommerce et outil automatisé pour publier rapidement catalogues, variantes et tarifs."
+    },
+    tags: ["WooCommerce", "WordPress Plugin", "Automation"] },
+  { num: "07", cat: "web", title: "Veyra Theme Studio & Interactive Suite",
+    desc: {
+      it: "Temi Shopify progettati da zero ed ecosistema di web app interattive (Arena Mobile, Farm, Potion Feeder, Cards) per e-commerce.",
+      en: "Bespoke Shopify themes and an ecosystem of gamified web apps (Arena Mobile, Farm, Potion Feeder, Cards) for e-commerce.",
+      es: "Temas Shopify creados desde cero y ecosistema de web apps interactivas (Arena Mobile, Farm, Potion Feeder, Cards) para e-commerce.",
+      de: "Maßgeschneiderte Shopify-Themes und ein Ökosystem interaktiver Web-Apps (Arena Mobile, Farm, Potion Feeder, Cards) für E-Commerce.",
+      fr: "Thèmes Shopify conçus sur mesure et écosystème de web apps interactives (Arena Mobile, Farm, Potion Feeder, Cards) pour l'e-commerce."
+    },
+    tags: ["Shopify", "E-Commerce", "Interactive Apps"] },
+  { num: "08", cat: "web", title: "Atherea — Interactive World & 2D Games",
+    desc: {
+      it: "Mondo interattivo con mappe esplorabili ed ecosistema community Discord, affiancato da prototipi di videogiochi 2D e RPG (Murim).",
+      en: "Interactive fictional world with explorable maps and Discord ecosystem, alongside 2D game and Murim RPG prototypes.",
+      es: "Mundo interactivo con mapas explorables y comunidad Discord, junto a prototipos de videojuegos 2D y RPG (Murim).",
+      de: "Interaktive Welt mit erkundbaren Karten und Discord-Community sowie 2D-Spiel- und Murim-RPG-Prototypen.",
+      fr: "Monde interactif avec cartes explorables et communauté Discord, accompagné de prototypes de jeux 2D et RPG (Murim)."
+    },
+    tags: ["Interactive Maps", "Game Design", "Community"] },
+  { num: "09", cat: "ai", title: "Audio, Voice & DAW Lab",
+    desc: {
+      it: "Laboratorio audio locale per sintesi vocale espressiva, creazione effetti sonori, separazione tracce e sperimentazione musicale.",
+      en: "Local audio lab for expressive voice synthesis, custom sound effects, stem separation, and music experimentation.",
+      es: "Laboratorio de audio local para síntesis de voz expresiva, efectos sonoros, separación de pistas y experimentación musical.",
+      de: "Lokales Audiolabor für ausdrucksstarke Sprachsynthese, Soundeffekte, Stem-Separation und Musikexperimente.",
+      fr: "Laboratoire audio local pour synthèse vocale expressive, effets sonores, séparation de pistes et expérimentation musicale."
+    },
+    tags: ["Voice & SFX", "Audio Tools", "Local Lab"] },
+  { num: "10", cat: "design", title: "Vesoi, Ripan & Brand Creatives",
+    desc: {
+      it: "Restyling manualistica, segnaletica e ADV aziendale (Vesoi), mappe turistiche della Costiera Amalfitana e brochure (Ripan), campagne e creatività.",
+      en: "Corporate manuals, signage & advertising (Vesoi), Amalfi Coast editorial maps & brochures (Ripan), and digital ad creatives.",
+      es: "Manuales corporativos, señalética y publicidad (Vesoi), mapas turísticos de la Costa Amalfitana y folletos (Ripan), y campañas digitales.",
+      de: "Unternehmenshandbücher, Beschilderung & Werbung (Vesoi), touristische Karten der Amalfiküste & Broschüren (Ripan) sowie Kampagnen.",
+      fr: "Manuels, signalétique et publicité (Vesoi), cartes touristiques de la Côte Amalfitaine et brochures (Ripan), campagnes créatives."
+    },
+    tags: ["Graphic Design", "Editorial Maps", "Advertising"] }
+];
+
+const SUPPORTED = ["it", "en", "es", "de", "fr"];
+function detectLang() {
+  const saved = localStorage.getItem("uc_lang");
+  if (saved && SUPPORTED.includes(saved)) return saved;
+  const nav = (navigator.language || "it").slice(0, 2).toLowerCase();
+  return SUPPORTED.includes(nav) ? nav : "it";
+}
+let lang = detectLang();
+let activeCat = "all";
+let selectedTopics = new Set();
+
+function renderI18n() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.dataset.i18n;
+    if (I18N[lang][k]) el.innerHTML = I18N[lang][k];
+  });
+  const msgEl = document.getElementById("fMsg");
+  if (msgEl) msgEl.placeholder = I18N[lang].f_ph_msg;
+  document.querySelectorAll(".lang-switch button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+  renderReel();
+  renderFilters();
+  renderProjects();
+  renderTopics();
 }
 
-const portrait = new Image();
-portrait.onload = () => { resize(); build(portrait); resize(); requestAnimationFrame(frame); };
-portrait.onerror = () => { console.error('portrait image not found'); };
-portrait.src = CONFIG.art;
-window.addEventListener('resize', resize);
-window.__gaze = gaze;
-window.__setExpression = setExpression;
-window.__setGaze = (x, y) => { gaze.tx = x; gaze.ty = y; lastInput = performance.now() + 1e9; };
+function renderTopics() {
+  const grid = document.getElementById("topicGrid");
+  if (!grid) return;
+  const list = I18N[lang].topics;
+  grid.innerHTML = list.map((label, idx) =>
+    `<button type="button" class="topic-chip ${selectedTopics.has(idx) ? "on" : ""}" data-idx="${idx}">${label}</button>`
+  ).join("");
+  grid.querySelectorAll("button").forEach(b => {
+    b.addEventListener("click", () => {
+      const i = Number(b.dataset.idx);
+      if (selectedTopics.has(i)) selectedTopics.delete(i); else selectedTopics.add(i);
+      renderTopics();
+    });
+  });
+}
+
+function renderReel() {
+  const reel = document.getElementById("reel");
+  reel.innerHTML = "";
+  MEDIA_ITEMS.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "media-card";
+    const isVid = item.type === "video";
+    card.innerHTML = `
+      <div class="media-box">
+        ${isVid
+          ? `<video src="${item.src}" poster="${item.poster}" muted loop playsinline preload="metadata"></video>`
+          : `<img src="${item.src}" alt="${item.title[lang]}" loading="lazy">`
+        }
+        <span class="media-badge">${isVid ? "VIDEO" : "3D / VISUAL"}</span>
+        <span class="play-pill">${I18N[lang].watch}</span>
+      </div>
+      <div class="media-info">
+        <span class="kicker">${item.kicker}</span>
+        <h3>${item.title[lang]}</h3>
+        <p>${item.desc[lang]}</p>
+      </div>
+    `;
+    if (isVid) {
+      const v = card.querySelector("video");
+      card.addEventListener("mouseenter", () => v.play().catch(() => {}));
+      card.addEventListener("mouseleave", () => { v.pause(); });
+    }
+    card.addEventListener("click", () => openLightbox(item));
+    reel.appendChild(card);
+  });
+}
+
+function renderFilters() {
+  const box = document.getElementById("filters");
+  const cats = ["all", "ai", "apps", "web", "design"];
+  box.innerHTML = cats.map(c =>
+    `<button type="button" class="chip ${activeCat === c ? "on" : ""}" data-cat="${c}">${I18N[lang][c]}</button>`
+  ).join("");
+  box.querySelectorAll("button").forEach(b => {
+    b.addEventListener("click", () => { activeCat = b.dataset.cat; renderFilters(); renderProjects(); });
+  });
+}
+
+function renderProjects() {
+  const grid = document.getElementById("projGrid");
+  const list = activeCat === "all" ? PROJECTS : PROJECTS.filter(p => p.cat === activeCat);
+  grid.innerHTML = list.map(p => `
+    <article class="proj-row">
+      <div class="proj-top"><span>${p.num}</span><span>${I18N[lang][p.cat]}</span></div>
+      <h3>${p.title}</h3>
+      <p>${p.desc[lang]}</p>
+      <div class="tags">${p.tags.map(t => `<span>${t}</span>`).join("")}</div>
+    </article>
+  `).join("");
+}
+
+function openLightbox(item) {
+  const lb = document.getElementById("lightbox");
+  const media = document.getElementById("lbMedia");
+  media.innerHTML = item.type === "video"
+    ? `<video src="${item.src}" poster="${item.poster}" controls autoplay playsinline></video>`
+    : `<img src="${item.src}" alt="${item.title[lang]}">`;
+  document.getElementById("lbTitle").textContent = item.title[lang];
+  document.getElementById("lbDesc").textContent = item.desc[lang];
+  lb.classList.add("open");
+}
+function closeLightbox() {
+  const lb = document.getElementById("lightbox");
+  lb.classList.remove("open");
+  document.getElementById("lbMedia").innerHTML = "";
+}
+document.getElementById("lbClose").addEventListener("click", closeLightbox);
+document.getElementById("lightbox").addEventListener("click", e => { if (e.target.id === "lightbox") closeLightbox(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+
+document.getElementById("prevReel").addEventListener("click", () => document.getElementById("reel").scrollBy({ left: -380, behavior: "smooth" }));
+document.getElementById("nextReel").addEventListener("click", () => document.getElementById("reel").scrollBy({ left: 380, behavior: "smooth" }));
+document.querySelectorAll(".lang-switch button").forEach(b => b.addEventListener("click", () => {
+  lang = b.dataset.lang;
+  try { localStorage.setItem("uc_lang", lang); } catch (_) {}
+  renderI18n();
+}));
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+/* ---------- CONTACT MODAL & SIMPLE FORM ---------- */
+const cModal = document.getElementById("contactModal");
+const fStatus = document.getElementById("fStatus");
+function openContact() {
+  fStatus.textContent = "";
+  fStatus.classList.remove("ok");
+  cModal.classList.add("open");
+}
+function closeContact() { cModal.classList.remove("open"); }
+document.querySelectorAll("[data-open-contact]").forEach(btn => btn.addEventListener("click", openContact));
+document.getElementById("cmClose").addEventListener("click", closeContact);
+cModal.addEventListener("click", e => { if (e.target.id === "contactModal") closeContact(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeContact(); });
+
+document.getElementById("contactForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = document.getElementById("fSubmit");
+  const name = document.getElementById("fName").value.trim();
+  const email = document.getElementById("fEmail").value.trim();
+  const message = document.getElementById("fMsg").value.trim();
+  const topics = Array.from(selectedTopics).map(i => I18N[lang].topics[i]).join(", ") || "General";
+
+  btn.disabled = true;
+  btn.textContent = I18N[lang].f_sending;
+  fStatus.textContent = "";
+  fStatus.classList.remove("ok");
+
+  try {
+    const res = await fetch("https://formsubmit.co/ajax/umberto.c@gmail.com", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        name, email,
+        interest: topics,
+        message,
+        _subject: `[Portfolio] ${topics} — ${name}`
+      })
+    });
+    if (!res.ok) throw new Error("http");
+    fStatus.textContent = I18N[lang].f_ok;
+    fStatus.classList.add("ok");
+    e.target.reset();
+    selectedTopics.clear();
+    renderTopics();
+  } catch (_) {
+    fStatus.textContent = I18N[lang].f_mailto;
+    const sub = encodeURIComponent(`[Portfolio] ${topics} — ${name}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nInterest: ${topics}\n\n${message}`);
+    window.location.href = `mailto:umberto.c@gmail.com?subject=${sub}&body=${body}`;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = I18N[lang].f_send;
+  }
+});
+
+/* ---------- HIGH-DENSITY INTERACTIVE SIDE-PROFILE PARTICLE CANVAS ---------- */
+(function initProfileParticles() {
+  const canvas = document.getElementById("profileCanvas");
+  const ctx = canvas.getContext("2d");
+  const img = new Image();
+  img.src = "media/umberto_profile_studio.png?v=2";
+
+  let particles = [];
+  let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const pointer = { x: -9999, y: -9999, active: false };
+
+  function buildParticles() {
+    if (!img.naturalWidth) return;
+    const rect = canvas.parentElement.getBoundingClientRect();
+    W = Math.max(300, Math.floor(rect.width));
+    H = Math.max(340, Math.floor(rect.height));
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const off = document.createElement("canvas");
+    // High sampling grid for crisp facial features (eye, nose, beard, ear, earring, hair)
+    const sampleW = W < 500 ? 140 : 195;
+    const sampleH = Math.round(sampleW * (img.naturalHeight / img.naturalWidth));
+    off.width = sampleW; off.height = sampleH;
+    const octx = off.getContext("2d");
+    octx.drawImage(img, 0, 0, sampleW, sampleH);
+    const data = octx.getImageData(0, 0, sampleW, sampleH).data;
+
+    const scale = Math.min((W * 0.90) / sampleW, (H * 0.92) / sampleH);
+    const ox = (W - sampleW * scale) * 0.5;
+    const oy = (H - sampleH * scale) * 0.52;
+
+    particles = [];
+    // Sample every 1.5-2 grid cells using darkness (1 - lum) on pure white studio background!
+    for (let y = 0; y < sampleH; y += 2) {
+      for (let x = 0; x < sampleW; x += 2) {
+        const idx = (y * sampleW + x) * 4;
+        const lum = (data[idx] * 0.3 + data[idx + 1] * 0.59 + data[idx + 2] * 0.11) / 255;
+        const darkness = 1.0 - lum;
+        if (darkness > 0.06) {
+          const tx = ox + x * scale;
+          const ty = oy + y * scale;
+          const sz = Math.max(1.0, (0.55 + Math.pow(darkness, 0.85) * 1.95) * (scale / 2.2));
+          particles.push({
+            x: tx + (Math.random() - 0.5) * 60,
+            y: ty + (Math.random() - 0.5) * 60,
+            tx, ty, vx: 0, vy: 0,
+            sz,
+            alpha: Math.min(0.96, 0.22 + darkness * 0.85),
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+    }
+  }
+
+  function updatePointer(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    pointer.x = clientX - rect.left;
+    pointer.y = clientY - rect.top;
+    pointer.active = true;
+  }
+  canvas.addEventListener("mousemove", e => updatePointer(e.clientX, e.clientY));
+  canvas.addEventListener("mouseleave", () => { pointer.active = false; });
+  canvas.addEventListener("touchstart", e => { if (e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+  canvas.addEventListener("touchmove", e => { if (e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+  canvas.addEventListener("touchend", () => { pointer.active = false; });
+  canvas.addEventListener("click", e => {
+    updatePointer(e.clientX, e.clientY);
+    for (const p of particles) {
+      const dx = p.x - pointer.x, dy = p.y - pointer.y;
+      const d = Math.hypot(dx, dy) + 1;
+      if (d < 130) {
+        const f = (130 - d) * 0.16;
+        p.vx += (dx / d) * f;
+        p.vy += (dy / d) * f;
+      }
+    }
+  });
+
+  let t = 0;
+  function animate() {
+    t += 0.016;
+    ctx.clearRect(0, 0, W, H);
+    ctx.strokeStyle = "rgba(13,13,15,0.05)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(W * 0.5, 0); ctx.lineTo(W * 0.5, H);
+    ctx.moveTo(0, H * 0.5); ctx.lineTo(W, H * 0.5);
+    ctx.stroke();
+
+    const rad = W < 500 ? 58 : 86;
+    const rad2 = rad * rad;
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      const bx = p.tx + Math.sin(t + p.phase) * 0.55;
+      const by = p.ty + Math.cos(t * 0.8 + p.phase) * 0.55;
+      p.vx += (bx - p.x) * 0.08;
+      p.vy += (by - p.y) * 0.08;
+
+      if (pointer.active) {
+        const dx = p.x - pointer.x, dy = p.y - pointer.y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < rad2 && d2 > 0.1) {
+          const d = Math.sqrt(d2);
+          const f = ((rad - d) / rad) * 3.8;
+          p.vx += (dx / d) * f;
+          p.vy += (dy / d) * f;
+        }
+      }
+      p.vx *= 0.82;
+      p.vy *= 0.82;
+      p.x += p.vx;
+      p.y += p.vy;
+
+      ctx.fillStyle = `rgba(13,13,15,${p.alpha})`;
+      ctx.fillRect(p.x - p.sz * 0.5, p.y - p.sz * 0.5, p.sz, p.sz);
+    }
+    requestAnimationFrame(animate);
+  }
+
+  let started = false;
+  function startCanvas() {
+    if (started) return;
+    started = true;
+    buildParticles();
+    animate();
+  }
+  img.onload = startCanvas;
+  if (img.complete && img.naturalWidth) startCanvas();
+  let rTimer;
+  window.addEventListener("resize", () => { clearTimeout(rTimer); rTimer = setTimeout(buildParticles, 150); });
+})();
+
+renderI18n();
 </script>
 </body>
 </html>
