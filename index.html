@@ -282,6 +282,51 @@
   .media-info h3 { font-family: var(--display); font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
   .media-info p { font-size: 13.5px; color: var(--muted); }
 
+  /* ---------- WEB & E-COMMERCE FEATURED SECTION ---------- */
+  .web-sec { border-bottom: 1px solid var(--line); }
+  .web-wrap { padding: 0 var(--pad) clamp(40px, 5vw, 72px); }
+  .web-feature {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    overflow: hidden;
+  }
+  .web-visual {
+    background: #eceef2; overflow: hidden; border-right: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .web-visual img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+  .web-feature:hover .web-visual img { transform: scale(1.02); }
+  .web-body {
+    padding: clamp(24px, 3.5vw, 44px);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+  }
+  .web-body .kicker { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .web-body h3 { font-family: var(--display); font-weight: 800; font-size: clamp(26px, 3vw, 40px); letter-spacing: -0.03em; line-height: 1.02; margin-top: 8px; }
+  .web-body p { font-size: 15px; color: #353539; line-height: 1.65; margin-top: 12px; }
+  .web-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 8px; }
+  .web-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 20px; border-radius: 999px;
+    background: var(--ink); color: var(--bg); font-size: 13.5px; font-weight: 600;
+    transition: opacity .18s, transform .18s;
+  }
+  .web-link:hover { opacity: 0.88; transform: translateY(-1px); }
+  .web-subgrid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px;
+  }
+  .web-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 22px 24px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .web-card .kicker { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; }
+  .web-card h4 { font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: -0.02em; }
+  .web-card p { font-size: 14px; color: #3d3d40; line-height: 1.55; }
+  @media (max-width: 900px) {
+    .web-feature { grid-template-columns: 1fr; }
+    .web-visual { border-right: 0; border-bottom: 1px solid var(--line); max-height: 360px; }
+    .web-subgrid { grid-template-columns: 1fr; }
+  }
+
   /* ---------- PROJECTS INDEX (SWISS EDITORIAL GRID) ---------- */
   .index-sec { border-bottom: 1px solid var(--line); }
   .proj-grid {
@@ -394,6 +439,7 @@
   <a href="#" class="brand"><span class="dot"></span>UMBERTO COPPOLA</a>
   <nav class="nav-links">
     <a href="#showcase" data-i18n="nav_reel">Media &amp; AI</a>
+    <a href="#web" data-i18n="nav_web">Web</a>
     <a href="#projects" data-i18n="nav_proj">Progetti</a>
     <a href="#contact" data-i18n="nav_contact">Contatti</a>
   </nav>
@@ -456,10 +502,52 @@
   </div>
 </section>
 
+<section id="web" class="web-sec">
+  <div class="sec-head">
+    <div>
+      <div class="sub" data-i18n="web_sub">02 · Siti Web, E-Commerce &amp; Identità Digitale</div>
+      <h2 data-i18n="web_title">Web &amp; E-Commerce</h2>
+    </div>
+  </div>
+  <div class="web-wrap">
+    <article class="web-feature">
+      <div class="web-visual">
+        <img src="media/lamape_web.jpg" alt="Lamape — Fashion E-Commerce &amp; Brand Identity" loading="lazy">
+      </div>
+      <div class="web-body">
+        <div>
+          <span class="kicker">SHOPIFY · BRAND IDENTITY · EDITORIAL DROPS</span>
+          <h3>Lamape</h3>
+          <p data-i18n="lamape_desc">Sito e-commerce fashion su Shopify (lamape.eu) con drop editoriali stagionali, restyling completo dell'identità visiva e del logo, assistente chatbot integrato e piattaforma operativa Lamape Ops dedicata alla gestione quotidiana.</p>
+          <div class="tags" style="margin-top:14px">
+            <span>Shopify E-Commerce</span><span>Editorial Drops</span><span>Brand Restyling</span><span>Chatbot &amp; Ops</span>
+          </div>
+        </div>
+        <div class="web-actions">
+          <a class="web-link" href="https://lamape.eu" target="_blank" rel="noopener" data-i18n="lamape_visit">Visita lamape.eu ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <div class="web-subgrid">
+      <article class="web-card">
+        <span class="kicker">SHOPIFY · INTERACTIVE WEB APPS</span>
+        <h4>Veyra Theme Studio &amp; Suite</h4>
+        <p data-i18n="veyra_web_desc">Temi Shopify progettati da zero ed ecosistema di web app interattive per e-commerce (Arena Mobile, Farm, Potion Feeder, Cards).</p>
+      </article>
+      <article class="web-card">
+        <span class="kicker">INTERACTIVE WORLD · WEB &amp; MAPS</span>
+        <h4>Atherea &amp; Local Web Mockups</h4>
+        <p data-i18n="atherea_web_desc">Mondo interattivo con mappe esplorabili e community Discord, affiancato da prototipi e siti web editoriali progettati e generati in locale.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section id="projects" class="index-sec">
   <div class="sec-head">
     <div>
-      <div class="sub" data-i18n="idx_sub">02 · Prodotti, App, Siti &amp; Plugin</div>
+      <div class="sub" data-i18n="idx_sub">03 · Prodotti, App, Siti &amp; Plugin</div>
       <h2 data-i18n="idx_title">Progetti Selezionati</h2>
     </div>
     <div class="controls" id="filters"></div>
@@ -538,7 +626,7 @@
 <script>
 const I18N = {
   it: {
-    nav_reel: "Media & AI", nav_proj: "Progetti", nav_contact: "Contatti",
+    nav_reel: "Media & AI", nav_web: "Web", nav_proj: "Progetti", nav_contact: "Contatti",
     cta_write: "Scrivimi ↗", cta_start: "Raccontami il tuo progetto ↗",
     hero_headline: "Sempre alla ricerca<br>di nuove soluzioni.",
     avail: "Disponibile per progetti selezionati",
@@ -546,7 +634,12 @@ const I18N = {
     m1_l: "Formazione", m2_l: "Focus", m2_v: "Design · Web · App · Local AI", m3_l: "Lingue", m3_v: "IT · EN (Fluente)",
     cap_l: "Profilo generato in particelle", cap_r: "Muovi il cursore o tocca",
     reel_sub: "01 · Produzioni Reali Generate in Locale", reel_title: "Video, Cinema & 3D",
-    idx_sub: "02 · Prodotti, App, Siti & Plugin", idx_title: "Progetti Selezionati",
+    web_sub: "02 · Siti Web, E-Commerce & Identità Digitale", web_title: "Web & E-Commerce",
+    lamape_desc: "Sito e-commerce fashion su Shopify (lamape.eu) con drop editoriali stagionali, restyling completo dell'identità visiva e del logo, assistente chatbot integrato e piattaforma operativa Lamape Ops dedicata alla gestione quotidiana.",
+    lamape_visit: "Visita lamape.eu ↗",
+    veyra_web_desc: "Temi Shopify progettati da zero ed ecosistema di web app interattive per e-commerce (Arena Mobile, Farm, Potion Feeder, Cards).",
+    atherea_web_desc: "Mondo interattivo con mappe esplorabili e community Discord, affiancato da prototipi e siti web editoriali progettati e generati in locale.",
+    idx_sub: "03 · Prodotti, App, Siti & Plugin", idx_title: "Progetti Selezionati",
     c_title: "Parliamone.", c_sub: "Collaborazioni su design, sviluppo web, app su misura, e-commerce e produzione visiva AI locale.",
     all: "Tutti", ai: "AI & Media", apps: "App & Plugin", web: "Web & Mondi", design: "Design & Brand",
     watch: "Apri ↗",
@@ -559,7 +652,7 @@ const I18N = {
     topics: ["Design & Brand", "Web & E-commerce", "App & Software", "AI Video & 3D", "Altro"]
   },
   en: {
-    nav_reel: "Media & AI", nav_proj: "Projects", nav_contact: "Contact",
+    nav_reel: "Media & AI", nav_web: "Web", nav_proj: "Projects", nav_contact: "Contact",
     cta_write: "Write me ↗", cta_start: "Tell me about your project ↗",
     hero_headline: "Always looking for<br>better solutions.",
     avail: "Available for selected projects",
@@ -567,7 +660,12 @@ const I18N = {
     m1_l: "Education", m2_l: "Focus", m2_v: "Design · Web · Apps · Local AI", m3_l: "Languages", m3_v: "IT · EN (Fluent)",
     cap_l: "Particle side profile", cap_r: "Move cursor or touch",
     reel_sub: "01 · Real Locally Generated Productions", reel_title: "Video, Cinema & 3D",
-    idx_sub: "02 · Products, Apps, Websites & Plugins", idx_title: "Selected Projects",
+    web_sub: "02 · Websites, E-Commerce & Digital Identity", web_title: "Web & E-Commerce",
+    lamape_desc: "Fashion Shopify e-commerce website (lamape.eu) featuring seasonal editorial drops, full brand & logo restyling, integrated chatbot assistant, and the bespoke Lamape Ops platform.",
+    lamape_visit: "Visit lamape.eu ↗",
+    veyra_web_desc: "Bespoke Shopify themes and an ecosystem of interactive e-commerce web apps (Arena Mobile, Farm, Potion Feeder, Cards).",
+    atherea_web_desc: "Interactive world with explorable maps and Discord community, alongside editorial web mockups designed and built locally.",
+    idx_sub: "03 · Products, Apps, Websites & Plugins", idx_title: "Selected Projects",
     c_title: "Let's talk.", c_sub: "Available for design, web development, custom apps, e-commerce, and local AI visual production.",
     all: "All", ai: "AI & Media", apps: "Apps & Plugins", web: "Web & Worlds", design: "Design & Brand",
     watch: "Open ↗",
@@ -580,7 +678,7 @@ const I18N = {
     topics: ["Design & Brand", "Web & E-commerce", "Apps & Software", "AI Video & 3D", "Other"]
   },
   es: {
-    nav_reel: "Media & AI", nav_proj: "Proyectos", nav_contact: "Contacto",
+    nav_reel: "Media & AI", nav_web: "Web", nav_proj: "Proyectos", nav_contact: "Contacto",
     cta_write: "Escríbeme ↗", cta_start: "Cuéntame tu proyecto ↗",
     hero_headline: "Siempre buscando<br>nuevas soluciones.",
     avail: "Disponible para proyectos seleccionados",
@@ -588,7 +686,12 @@ const I18N = {
     m1_l: "Formación", m2_l: "Enfoque", m2_v: "Diseño · Web · Apps · Local AI", m3_l: "Idiomas", m3_v: "IT · EN (Fluido)",
     cap_l: "Perfil generado en partículas", cap_r: "Mueve el cursor o toca",
     reel_sub: "01 · Producciones Reales Generadas en Local", reel_title: "Vídeo, Cine & 3D",
-    idx_sub: "02 · Productos, Apps, Sitios & Plugins", idx_title: "Proyectos Seleccionados",
+    web_sub: "02 · Sitios Web, E-Commerce & Identidad Digital", web_title: "Web & E-Commerce",
+    lamape_desc: "Sitio e-commerce de moda en Shopify (lamape.eu) con drops editoriales de temporada, rediseño completo de identidad y logotipo, chatbot integrado y plataforma operativa Lamape Ops.",
+    lamape_visit: "Visitar lamape.eu ↗",
+    veyra_web_desc: "Temas Shopify creados desde cero y ecosistema de web apps interactivas para e-commerce (Arena Mobile, Farm, Potion Feeder, Cards).",
+    atherea_web_desc: "Mundo interactivo con mapas explorables y comunidad Discord, junto a prototipos y sitios web editoriales creados en local.",
+    idx_sub: "03 · Productos, Apps, Sitios & Plugins", idx_title: "Proyectos Seleccionados",
     c_title: "Hablemos.", c_sub: "Colaboraciones en diseño, desarrollo web, apps a medida, e-commerce y producción visual AI local.",
     all: "Todos", ai: "AI & Media", apps: "Apps & Plugins", web: "Web & Mundos", design: "Diseño & Marca",
     watch: "Abrir ↗",
@@ -601,7 +704,7 @@ const I18N = {
     topics: ["Diseño & Marca", "Web & E-commerce", "Apps & Software", "AI Vídeo & 3D", "Otro"]
   },
   de: {
-    nav_reel: "Media & AI", nav_proj: "Projekte", nav_contact: "Kontakt",
+    nav_reel: "Media & AI", nav_web: "Web", nav_proj: "Projekte", nav_contact: "Kontakt",
     cta_write: "Schreib mir ↗", cta_start: "Erzähl mir von deinem Projekt ↗",
     hero_headline: "Immer auf der Suche<br>nach neuen Lösungen.",
     avail: "Verfügbar für ausgewählte Projekte",
@@ -609,7 +712,12 @@ const I18N = {
     m1_l: "Ausbildung", m2_l: "Fokus", m2_v: "Design · Web · Apps · Local AI", m3_l: "Sprachen", m3_v: "IT · EN (Fließend)",
     cap_l: "Partikel-Seitenprofil", cap_r: "Cursor bewegen oder tippen",
     reel_sub: "01 · Echte Lokal Generierte Produktionen", reel_title: "Video, Kino & 3D",
-    idx_sub: "02 · Produkte, Apps, Websites & Plugins", idx_title: "Ausgewählte Projekte",
+    web_sub: "02 · Websites, E-Commerce & Digitale Identität", web_title: "Web & E-Commerce",
+    lamape_desc: "Fashion-E-Commerce-Website auf Shopify (lamape.eu) mit saisonalen Editorial-Drops, komplettem Marken- & Logo-Restyling, integriertem Chatbot und eigener Lamape-Ops-Plattform.",
+    lamape_visit: "lamape.eu besuchen ↗",
+    veyra_web_desc: "Maßgeschneiderte Shopify-Themes und ein Ökosystem interaktiver Web-Apps für E-Commerce (Arena Mobile, Farm, Potion Feeder, Cards).",
+    atherea_web_desc: "Interaktive Welt mit erkundbaren Karten und Discord-Community sowie lokal erstellte Editorial-Web-Mockups.",
+    idx_sub: "03 · Produkte, Apps, Websites & Plugins", idx_title: "Ausgewählte Projekte",
     c_title: "Sprechen wir.", c_sub: "Zusammenarbeit in Design, Webentwicklung, maßgeschneiderten Apps, E-Commerce und lokaler KI-Produktion.",
     all: "Alle", ai: "AI & Media", apps: "Apps & Plugins", web: "Web & Welten", design: "Design & Brand",
     watch: "Öffnen ↗",
@@ -622,7 +730,7 @@ const I18N = {
     topics: ["Design & Brand", "Web & E-Commerce", "Apps & Software", "AI Video & 3D", "Sonstiges"]
   },
   fr: {
-    nav_reel: "Media & AI", nav_proj: "Projets", nav_contact: "Contact",
+    nav_reel: "Media & AI", nav_web: "Web", nav_proj: "Projets", nav_contact: "Contact",
     cta_write: "Écrivez-moi ↗", cta_start: "Parlez-moi de votre projet ↗",
     hero_headline: "Toujours à la recherche<br>de nouvelles solutions.",
     avail: "Disponible pour des projets sélectionnés",
@@ -630,7 +738,12 @@ const I18N = {
     m1_l: "Formation", m2_l: "Focus", m2_v: "Design · Web · Apps · Local AI", m3_l: "Langues", m3_v: "IT · EN (Courant)",
     cap_l: "Profil généré en particules", cap_r: "Bougez le curseur ou touchez",
     reel_sub: "01 · Productions Réelles Générées en Local", reel_title: "Vidéo, Cinéma & 3D",
-    idx_sub: "02 · Produits, Apps, Sites & Plugins", idx_title: "Projets Sélectionnés",
+    web_sub: "02 · Sites Web, E-Commerce & Identité Digitale", web_title: "Web & E-Commerce",
+    lamape_desc: "Site e-commerce mode sur Shopify (lamape.eu) avec drops éditoriaux saisonniers, refonte complète de l'identité et du logo, chatbot intégré et plateforme opérationnelle Lamape Ops.",
+    lamape_visit: "Visiter lamape.eu ↗",
+    veyra_web_desc: "Thèmes Shopify conçus sur mesure et écosystème de web apps interactives pour l'e-commerce (Arena Mobile, Farm, Potion Feeder, Cards).",
+    atherea_web_desc: "Monde interactif avec cartes explorables et communauté Discord, accompagné de maquettes web éditoriales générées en local.",
+    idx_sub: "03 · Produits, Apps, Sites & Plugins", idx_title: "Projets Sélectionnés",
     c_title: "Parlons-en.", c_sub: "Collaborations en design, développement web, apps sur mesure, e-commerce et production visuelle IA locale.",
     all: "Tous", ai: "IA & Media", apps: "Apps & Plugins", web: "Web & Mondes", design: "Design & Marque",
     watch: "Ouvrir ↗",
