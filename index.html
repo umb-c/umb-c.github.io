@@ -970,7 +970,17 @@ const PROJECTS = [
       de: "Unternehmenshandbücher, Beschilderung & Werbung (Vesoi), touristische Karten der Amalfiküste & Broschüren (Ripan) sowie Kampagnen.",
       fr: "Manuels, signalétique et publicité (Vesoi), cartes touristiques de la Côte Amalfitaine et brochures (Ripan), campagnes créatives."
     },
-    tags: ["Graphic Design", "Editorial Maps", "Advertising"] }
+    tags: ["Graphic Design", "Editorial Maps", "Advertising"] },
+  { num: "10", cat: "apps", title: "Lesto — Shopify App Store",
+    link: "https://apps.shopify.com/lesto",
+    desc: {
+      it: "App pubblicata sullo Shopify App Store per gestire resi, messaggi clienti e carico rapido del magazzino tramite scanner barcode da smartphone e stampa etichette.",
+      en: "Published Shopify App Store app for customer returns, order messaging, and rapid inventory restocking via smartphone barcode scanner and label printing.",
+      es: "App publicada en la Shopify App Store para gestionar devoluciones, mensajes de clientes y reposición rápida mediante escáner de códigos de barras móvil e impresión de etiquetas.",
+      de: "Im Shopify App Store veröffentlichte App für Retouren, Kundennachrichten und schnelle Bestandsauffüllung per Smartphone-Barcode-Scanner und Etikettendruck.",
+      fr: "Application publiée sur le Shopify App Store pour gérer les retours, messages clients et réapprovisionnement rapide par scanner code-barres mobile et impression d'étiquettes."
+    },
+    tags: ["Shopify App Store", "Cloudflare Workers", "Barcode Scanner"] }
 ];
 
 const SUPPORTED = ["it", "en", "es", "de", "fr"];
@@ -1067,6 +1077,7 @@ function renderProjects() {
       <h3>${p.title}</h3>
       <p>${p.desc[lang]}</p>
       <div class="tags">${p.tags.map(t => `<span>${t}</span>`).join("")}</div>
+      ${p.link ? `<a class="proj-link" href="${p.link}" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:inherit;text-decoration:underline;">${p.link.replace(/^https?:\/\//, "")} ↗</a>` : ""}
     </article>
   `).join("");
 }
